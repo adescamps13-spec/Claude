@@ -1,0 +1,178 @@
+[
+ {
+  "scene": 1,
+  "titre": "L'open space",
+  "duree": 9,
+  "duree_mp4": 9.0,
+  "repliques": [
+   {
+    "n": 1,
+    "perso": "collegue_homme",
+    "voix": "Victor",
+    "source": "s1_collegue_homme_prise01_Victor.wav",
+    "texte": "Devine mon âge musical !",
+    "debut": 1.0,
+    "fin": 2.32
+   },
+   {
+    "n": 2,
+    "perso": "collegue",
+    "voix": "Nathalie",
+    "source": "s1_collegue_prise01_Nathalie.wav",
+    "texte": "30 ans ?",
+    "debut": 2.52,
+    "fin": 3.23
+   },
+   {
+    "n": 3,
+    "perso": "collegue_homme",
+    "voix": "Victor",
+    "source": "s1_collegue_homme_prise01_Victor.wav",
+    "texte": "76 ans ! Mais c'est trop moi quoi !",
+    "debut": 3.64,
+    "fin": 7.02
+   }
+  ]
+ },
+ {
+  "scene": 2,
+  "titre": "La chambre",
+  "duree": 12,
+  "duree_mp4": 12.0,
+  "repliques": [
+   {
+    "n": 1,
+    "perso": "conjointe",
+    "voix": "PaulaM",
+    "source": "s2_conjointe_prise03_PaulaM.wav",
+    "texte": "Bébé… Tu dors ?",
+    "debut": 1.01,
+    "fin": 2.66
+   },
+   {
+    "n": 2,
+    "perso": "conjoint",
+    "voix": "NathanDore",
+    "source": "s2_conjoint_prise03_NathanDore.wav",
+    "texte": "Mmh…",
+    "debut": 2.97,
+    "fin": 3.93
+   },
+   {
+    "n": 3,
+    "perso": "conjointe",
+    "voix": "PaulaM",
+    "source": "s2_conjointe_prise03_PaulaM.wav",
+    "texte": "Je suis dans le top 0,1 % des auditeurs de KAYTRANADA !",
+    "debut": 4.23,
+    "fin": 9.62
+   },
+   {
+    "n": 4,
+    "perso": "conjoint",
+    "voix": "NathanDore",
+    "source": "s2_conjoint_prise03_NathanDore.wav",
+    "texte": "(souffle)",
+    "debut": 10.03,
+    "fin": 10.68
+   }
+  ]
+ },
+ {
+  "scene": 3,
+  "titre": "L'ascenseur",
+  "duree": 10,
+  "duree_mp4": 10.0,
+  "repliques": [
+   {
+    "n": 1,
+    "perso": "voisin_bavard",
+    "voix": "Romain",
+    "source": "s3_voisin_bavard_prise01_Romain.wav",
+    "texte": "J'ai écouté 64 000 minutes cette année. Ça fait presque 45 jours.",
+    "debut": 1.0,
+    "fin": 5.15
+   },
+   {
+    "n": 2,
+    "perso": "voisin_mutique",
+    "voix": "HenryD",
+    "source": "s3_voisin_mutique_prise01_HenryD.wav",
+    "texte": "Ah.",
+    "debut": 5.76,
+    "fin": 6.33
+   },
+   {
+    "n": 3,
+    "perso": "voisin_bavard",
+    "voix": "Romain",
+    "source": "s3_voisin_bavard_prise01_Romain.wav",
+    "texte": "45 jours entiers, hein.",
+    "debut": 6.93,
+    "fin": 8.43
+   }
+  ]
+ },
+ {
+  "scene": 4,
+  "titre": "Le restaurant",
+  "duree": 11,
+  "duree_mp4": 11.0,
+  "repliques": [
+   {
+    "n": 0,
+    "perso": "amie_resignee",
+    "voix": "Mathilde",
+    "source": "s4_amie_resignee_prise02_Mathilde.wav",
+    "texte": "…et du coup je lui dis, écoute, si vraiment tu veux qu'on parte en ju— (PROPOSITION, à valider)",
+    "debut": 1.01,
+    "fin": 5.12
+   },
+   {
+    "n": 1,
+    "perso": "amie_hugo",
+    "voix": "Aurelie",
+    "source": "s4_amie_hugo_prise02_Aurelie.wav",
+    "texte": "Ah mais attendez, je vous ai pas montré le message d'HugoDécrypte ?!",
+    "debut": 5.02,
+    "fin": 8.08,
+    "note": "chevauche la réplique précédente : début et fin de la précédente donnés par le placement"
+   }
+  ]
+ },
+ {
+  "scene": 5,
+  "titre": "Le VTC",
+  "duree": 7,
+  "duree_mp4": 7.0,
+  "repliques": [
+   {
+    "n": 1,
+    "perso": "passager",
+    "voix": "Lucas",
+    "source": "s5_passager_prise01_Lucas.wav",
+    "texte": "Vous voulez deviner mon artiste préféré de l'année ?",
+    "debut": 1.01,
+    "fin": 3.09
+   },
+   {
+    "n": 2,
+    "perso": "chauffeur",
+    "voix": "Pierre",
+    "source": "s5_chauffeur_prise01_Pierre.wav",
+    "texte": "Non merci.",
+    "debut": 3.4,
+    "fin": 4.09
+   },
+   {
+    "n": 4,
+    "perso": "passager",
+    "voix": "Lucas",
+    "source": "s5_passager_prise01_Lucas.wav",
+    "texte": "C'est Jul.",
+    "debut": 5.11,
+    "fin": 5.81
+   }
+  ]
+ }
+]
