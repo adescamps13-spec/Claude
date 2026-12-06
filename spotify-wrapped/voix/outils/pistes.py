@@ -7,16 +7,17 @@ import json, math, os, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import audio, fiche, choix
-from casting_flora import VOIX
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 SR = audio.SR
 CIBLE_RMS = {2: 0.035}          # scène chuchotée : plus bas que les autres
 CIBLE_RMS_DEFAUT = 0.07         # environ -23 dBFS RMS sur les parties parlées
 
-def prise_path(s, p, k):
-    nom = VOIX[p][k - 1][0]
-    return os.path.join(ROOT, "prises", f"s{s}_{p}_prise{k:02d}_{nom}.wav"), nom
+def prise_path(s, p):
+    """Fichier retenu pour (scène, perso), nom de la voix et numéro de prise, lus dans le nom du fichier."""
+    f = choix.PRISES[(s, p)]["retenue"]
+    nom, k = f.rsplit("_", 1)[1], int(f.split("_prise")[1][:2])
+    return os.path.join(ROOT, "prises", f + ".wav"), nom, k
 
 def voiced_rms(x):
     fr = int(0.02 * SR)
@@ -52,10 +53,9 @@ def coupe_dans_le_mot(x):
 
 def extrait(s, p, n_local, gain_ref):
     c = choix.PRISES[(s, p)]
-    k = c["prise"]
-    path, nom = prise_path(s, p, k)
+    path, nom, k = prise_path(s, p)
     x = audio.read(path)
-    a, b = c["fenetres"][k][n_local]
+    a, b = c["fenetres"][c["retenue"]][n_local]
     i0, i1 = max(0, int((a - 0.03) * SR)), min(len(x), int((b + 0.05) * SR))
     seg = x[i0:i1] * gain_ref
     return fade(seg, int(0.008 * SR), int(0.02 * SR)), path, nom, k
@@ -65,7 +65,7 @@ def monte(s):
     lignes = {l["n"]: l for l in sc["lignes"]}
     gains = {}
     for p in {l["perso"] for l in sc["lignes"]}:
-        path, _ = prise_path(s, p, choix.PRISES[(s, p)]["prise"])
+        path, _, _ = prise_path(s, p)
         gains[p] = CIBLE_RMS.get(s, CIBLE_RMS_DEFAUT) / voiced_rms(audio.read(path))
     placed, t = [], None
     for n in mt["ordre"]:
