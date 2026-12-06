@@ -6,7 +6,7 @@ D'après la fiche speech V1.1 et le debrief d'Aurélien (voix retenues, intentio
 
 - **Flora**, modèle **Eleven v4** (`t2a-elevenlabs-v4-t2a`). Stabilité **0,5** au lot 2, contre 0,75 au lot 1, pour un jeu plus vivant.
 - Sortie de Flora : MP3 44,1 kHz à 128 kbps, converti en WAV 44,1 kHz mono.
-- Coût : lot 1, 30 générations, 1,44 $ ; lot 2, 27 générations, 1,30 $. **Total : 2,74 $.**
+- Coût : lot 1, 30 générations, 1,44 $ ; lot 2, 27 générations, 1,30 $ ; lot 2b (Nathalie), 3 générations, 0,14 $. **Total : 2,88 $.**
 - Lot 2 : 3 prises pour chaque voix retenue par Aurélien, avec de nouveaux tags tirés de ses notes, et 3 nouvelles voix pour le chauffeur. Nathan n'est pas regénéré : sa prise du lot 1 est gardée.
 - Contrôle : transcription Gemini de chaque prise, puis mesure par silencedetect. Le choix final se fait à l'oreille.
 
@@ -23,73 +23,73 @@ D'après la fiche speech V1.1 et le debrief d'Aurélien (voix retenues, intentio
 | S4 @char_amie_resignee | Sabrina | `FZo4J4ksP3rihj4k77bi` |
 | S4 @char_amie_hugo | Aurélie | `qaBJ6hBx6hjpiLFDX16U` |
 | S5 @char_passager | Lucas | `9tZ0TkblLDiUBWp2EbTv` |
-| S5 @char_chauffeur | **à choisir** : Bass `wQjKP9DkO6pDLKdaqFn6`, Sid `V8kvppYJoYqSL61Tr8Dn` ou Isac `SomyDQQmnE7TsltdiDgp` | |
+| S5 @char_chauffeur | Sid (« Non » seul) | `V8kvppYJoYqSL61Tr8Dn` |
 
 ## Prises du lot 2
 
-Fichiers : `prises/s[scène]_[personnage]_lot2_prise[nn]_[voix].wav`. ★ = pré-sélection de Claude, utilisée dans les pistes.
+Fichiers : `prises/s[scène]_[personnage]_lot2_prise[nn]_[voix].wav`. ★ = choix d'Aurélien, utilisé dans les pistes.
 
 | Personnage | Prise 01 | Prise 02 | Prise 03 | Remarques |
 |---|---|---|---|---|
-| Zak | oui | ★ | oui | Le modèle redit « Devine mon âge musical » : 1re occurrence gardée. |
-| Nathalie | lit son tag ensuite | ★ | répète | Seul « Trente ans ? » du début est gardé. |
-| Lisa | oui | oui | ★ | Chuchoté : vérifier « Bébé » et « Kaïtranada » à l'oreille. |
-| Alexandre | ★ | oui | oui | Les 3 sont justes. |
+| Zak | ★ | oui | oui | Le modèle redit « Devine mon âge musical ». Aurélien garde la prise 1 à partir de la 2e occurrence. |
+| Nathalie | lit son tag ensuite | oui | répète | Lot 2 trop surpris : regénéré en lot 2b (`s1_collegue_lot2b_prise0[1-3]_Nathalie.wav`), « Trente ans ?.. » qui joue le jeu sans conviction. ★ = lot 2b prise 01 en attendant ton écoute. |
+| Lisa | ★ | oui | oui | Chuchoté : vérifier « Bébé » et « Kaïtranada » à l'oreille. |
+| Alexandre | oui | ★ | oui | Les 3 sont justes. |
 | HenryD | ★ | oui | oui | Le modèle lit le tag à voix haute (« Hmm, impressive… »), puis fait le « Mmh » bouche fermée vers 3,1 s. C'est ce son qui est gardé. |
-| Sabrina | oui | ★ | ✗ « je lui ai dit » | |
-| Aurélie | ✗ « Ah merde, oui » | « Hugo Décrypte » douteux | ★ | |
-| Lucas | ★ | oui | oui | « C'est Djoul » est dit deux fois. La 2e occurrence, plus rapide (0,66 s), est gardée en prises 1 et 2. |
-| Chauffeur | Bass ★ | Sid | Isac | Une prise par voix. Bass et Sid : voix graves, français standard. Isac : voix grave, léger accent ivoirien. Bass répète « Non merci » : 1re occurrence gardée. |
+| Sabrina | ★ | oui | ✗ « je lui ai dit » | |
+| Aurélie | ✗ « Ah merde, oui » | ★ | oui | |
+| Lucas | oui | ★ | oui | « C'est Djoul » est dit deux fois. Aurélien garde la 2e, celle de la fin de la prise 2. |
+| Chauffeur | Bass | Sid ★ | Isac | Une prise par voix. Aurélien garde Sid et seulement le « Non » : coupé à 0,58 s, avant le « m » de « merci ». |
 
 **Changer une prise :** dans `outils/choix.py`, mettre un autre nom de fichier dans `retenue`, puis lancer `python3 outils/pistes.py`. Les pistes, les MP4 et les timecodes se refont seuls.
 
-## Les pistes de scène (pré-sélection ★)
+## Les pistes de scène (choix ★)
 
 Fichiers : `pistes/s[n]_piste.wav` et `pistes/s[n]_piste.mp4` (vidéo noire 1280×720, H.264, AAC, même durée entière). Le détail est dans `pistes/timecodes.json`. Chaque piste a 1 s de silence en tête, au moins 1 s en queue, et uniquement des voix.
 
-### Scène 1 — L'open space · **10 s**
+### Scène 1 — L'open space · **11 s**
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
-| 1. collegue_homme « Devine mon âge musical ! » | Zak | 1,00 | 3,22 |
-| 2. collegue « 30 ans ? » | Nathalie | 3,43 | 4,32 |
-| 3. collegue_homme « 76 ans ! Mais c'est trop moi quoi ! » | Zak | 4,73 | 8,07 |
+| 1. collegue_homme « Devine mon âge musical ! » | Zak | 1,00 | 3,37 |
+| 2. collegue « 30 ans ? » | Nathalie | 3,59 | 4,66 |
+| 3. collegue_homme « 76 ans ! Mais c'est trop moi quoi ! » | Zak | 5,07 | 8,83 |
 
 ### Scène 2 — La chambre · **11 s**
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
-| 1. conjointe « Bébé… Tu dors ? » | Lisa | 1,00 | 2,62 |
-| 2. conjoint « Mmh… » | NathanDore | 2,93 | 3,89 |
-| 3. conjointe « Je suis dans le top 0,1 % des auditeurs de KAYTRANADA ! » | Lisa | 4,20 | 8,30 |
-| 4. conjoint « (souffle) » | NathanDore | 8,71 | 9,36 |
+| 1. conjointe « Bébé… Tu dors ? » | Lisa | 1,01 | 2,63 |
+| 2. conjoint « Mmh… » | NathanDore | 2,94 | 3,90 |
+| 3. conjointe « Je suis dans le top 0,1 % des auditeurs de KAYTRANADA ! » | Lisa | 4,21 | 8,23 |
+| 4. conjoint « (souffle) » | NathanDore | 8,64 | 9,29 |
 
 ### Scène 3 — L'ascenseur · **11 s**
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
-| 1. voisin_bavard « J'ai écouté 64 000 minutes cette année. Ça fait presque 45 jours. » | Alexandre | 1,01 | 6,27 |
-| 2. voisin_mutique « Mmh. » | HenryD | 6,88 | 7,15 |
-| 3. voisin_bavard « 45 jours entiers, hein. » | Alexandre | 7,76 | 9,30 |
+| 1. voisin_bavard « J'ai écouté 64 000 minutes cette année. Ça fait presque 45 jours. » | Alexandre | 1,00 | 6,43 |
+| 2. voisin_mutique « Mmh. » | HenryD | 7,04 | 7,31 |
+| 3. voisin_bavard « 45 jours entiers, hein. » | Alexandre | 7,91 | 9,34 |
 
 ### Scène 4 — Le restaurant · **11 s**
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
-| 0. amie_resignee « …et du coup je lui dis, écoute, si vraiment tu veux qu'on parte en… » | Sabrina | 1,01 | 4,64 |
-| 1. amie_hugo « Ah mais attendez, je vous ai pas montré le message d'HugoDécrypte ?! » | Aurelie | 4,54 | 7,99 |
+| 0. amie_resignee « …et du coup je lui dis, écoute, si vraiment tu veux qu'on parte en… » | Sabrina | 1,00 | 4,72 |
+| 1. amie_hugo « Ah mais attendez, je vous ai pas montré le message d'HugoDécrypte ?! » | Aurelie | 4,62 | 8,15 |
 
 La réplique 1 chevauche la 0 d'un dixième : elle coupe la parole. silencedetect ne sépare pas deux voix qui se chevauchent : la fin de la 0 et le début de la 1 viennent donc du placement.
 
-### Scène 5 — Le VTC · **8 s**
+### Scène 5 — Le VTC · **7 s**
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
-| 1. passager « Vous voulez deviner mon artiste préféré de l'année ? » | Lucas | 1,01 | 3,33 |
-| 2. chauffeur « Non merci. » | Bass | 3,64 | 4,55 |
-| 4. passager « C'est Jul. » | Lucas | 5,56 | 6,14 |
+| 1. passager « Vous voulez deviner mon artiste préféré de l'année ? » | Lucas | 1,01 | 3,24 |
+| 2. chauffeur « Non. » | Sid | 3,56 | 3,85 |
+| 4. passager « C'est Jul. » | Lucas | 4,86 | 5,45 |
 
 ## À trancher ou à écouter
 
-1. **Chauffeur** : choisir entre Bass, Sid et Isac. Isac a un léger accent ivoirien : c'est à toi de dire s'il colle au personnage ou si tu veux du français standard.
-2. **Scène 4** : le texte s'arrête sur « …si vraiment tu veux qu'on parte en… ». Ton message disait « que ça parte en… » : si c'est la formule voulue, il faut regénérer Sabrina (0,048 $ par prise).
-3. **« C'est Djoul »** : 0,66 s dans la prise retenue, contre environ 0,34 s dans ton enregistrement. Si c'est encore trop posé, on peut regénérer ou l'accélérer légèrement au montage.
-4. **Lisa** : le chuchotement gêne la transcription automatique sur « Kaïtranada ». À valider à l'oreille.
+1. **Nathalie (lot 2b)** : 3 nouvelles prises de « Trente ans ?.. », jouées sans conviction. La prise 01 est dans la piste en attendant ton choix.
+2. **« Non » du chauffeur** : coupé juste avant « merci ». Vérifier à l'oreille qu'il ne reste pas d'amorce du « m ».
+3. **Scène 4** : le texte s'arrête sur « …si vraiment tu veux qu'on parte en… ». Si tu veux « que ça parte en… », il faut regénérer Sabrina.
+4. **Le texte modifié à ta demande** : « Mmh. » au lieu de « Ah. » (S3), et « Non. » au lieu de « Non merci. » (S5).
 
 ## Lot 1 — casting (archivé)
 Fichiers : `prises/s[scène]_[personnage]_prise[nn]_[voix].wav`. ★ = pré-sélection de Claude, utilisée dans les pistes.

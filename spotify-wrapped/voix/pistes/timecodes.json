@@ -2,35 +2,35 @@
  {
   "scene": 1,
   "titre": "L'open space",
-  "duree": 10,
-  "duree_mp4": 10.0,
+  "duree": 11,
+  "duree_mp4": 11.0,
   "repliques": [
    {
     "n": 1,
     "perso": "collegue_homme",
     "voix": "Zak",
-    "source": "s1_collegue_homme_lot2_prise02_Zak.wav",
+    "source": "s1_collegue_homme_lot2_prise01_Zak.wav",
     "texte": "Devine mon âge musical !",
     "debut": 1.0,
-    "fin": 3.22
+    "fin": 3.37
    },
    {
     "n": 2,
     "perso": "collegue",
     "voix": "Nathalie",
-    "source": "s1_collegue_lot2_prise02_Nathalie.wav",
+    "source": "s1_collegue_lot2b_prise01_Nathalie.wav",
     "texte": "30 ans ?",
-    "debut": 3.43,
-    "fin": 4.32
+    "debut": 3.59,
+    "fin": 4.66
    },
    {
     "n": 3,
     "perso": "collegue_homme",
     "voix": "Zak",
-    "source": "s1_collegue_homme_lot2_prise02_Zak.wav",
+    "source": "s1_collegue_homme_lot2_prise01_Zak.wav",
     "texte": "76 ans ! Mais c'est trop moi quoi !",
-    "debut": 4.73,
-    "fin": 8.07
+    "debut": 5.07,
+    "fin": 8.83
    }
   ]
  },
@@ -44,10 +44,10 @@
     "n": 1,
     "perso": "conjointe",
     "voix": "Lisa",
-    "source": "s2_conjointe_lot2_prise03_Lisa.wav",
+    "source": "s2_conjointe_lot2_prise01_Lisa.wav",
     "texte": "Bébé… Tu dors ?",
-    "debut": 1.0,
-    "fin": 2.62
+    "debut": 1.01,
+    "fin": 2.63
    },
    {
     "n": 2,
@@ -55,17 +55,17 @@
     "voix": "NathanDore",
     "source": "s2_conjoint_prise03_NathanDore.wav",
     "texte": "Mmh…",
-    "debut": 2.93,
-    "fin": 3.89
+    "debut": 2.94,
+    "fin": 3.9
    },
    {
     "n": 3,
     "perso": "conjointe",
     "voix": "Lisa",
-    "source": "s2_conjointe_lot2_prise03_Lisa.wav",
+    "source": "s2_conjointe_lot2_prise01_Lisa.wav",
     "texte": "Je suis dans le top 0,1 % des auditeurs de KAYTRANADA !",
-    "debut": 4.2,
-    "fin": 8.3
+    "debut": 4.21,
+    "fin": 8.23
    },
    {
     "n": 4,
@@ -73,8 +73,8 @@
     "voix": "NathanDore",
     "source": "s2_conjoint_prise03_NathanDore.wav",
     "texte": "(souffle)",
-    "debut": 8.71,
-    "fin": 9.36
+    "debut": 8.64,
+    "fin": 9.29
    }
   ]
  },
@@ -88,10 +88,10 @@
     "n": 1,
     "perso": "voisin_bavard",
     "voix": "Alexandre",
-    "source": "s3_voisin_bavard_lot2_prise01_Alexandre.wav",
+    "source": "s3_voisin_bavard_lot2_prise02_Alexandre.wav",
     "texte": "J'ai écouté 64 000 minutes cette année. Ça fait presque 45 jours.",
-    "debut": 1.01,
-    "fin": 6.27
+    "debut": 1.0,
+    "fin": 6.43
    },
    {
     "n": 2,
@@ -99,17 +99,17 @@
     "voix": "HenryD",
     "source": "s3_voisin_mutique_lot2_prise01_HenryD.wav",
     "texte": "Mmh. (bouche fermée ; remplace « Ah. » à la demande d'Aurélien)",
-    "debut": 6.88,
-    "fin": 7.15
+    "debut": 7.04,
+    "fin": 7.31
    },
    {
     "n": 3,
     "perso": "voisin_bavard",
     "voix": "Alexandre",
-    "source": "s3_voisin_bavard_lot2_prise01_Alexandre.wav",
+    "source": "s3_voisin_bavard_lot2_prise02_Alexandre.wav",
     "texte": "45 jours entiers, hein.",
-    "debut": 7.76,
-    "fin": 9.3
+    "debut": 7.91,
+    "fin": 9.34
    }
   ]
  },
@@ -123,19 +123,19 @@
     "n": 0,
     "perso": "amie_resignee",
     "voix": "Sabrina",
-    "source": "s4_amie_resignee_lot2_prise02_Sabrina.wav",
+    "source": "s4_amie_resignee_lot2_prise01_Sabrina.wav",
     "texte": "…et du coup je lui dis, écoute, si vraiment tu veux qu'on parte en… (arrêt sur « parte en… », retour d'Aurélien)",
-    "debut": 1.01,
-    "fin": 4.64
+    "debut": 1.0,
+    "fin": 4.72
    },
    {
     "n": 1,
     "perso": "amie_hugo",
     "voix": "Aurelie",
-    "source": "s4_amie_hugo_lot2_prise03_Aurelie.wav",
+    "source": "s4_amie_hugo_lot2_prise02_Aurelie.wav",
     "texte": "Ah mais attendez, je vous ai pas montré le message d'HugoDécrypte ?!",
-    "debut": 4.54,
-    "fin": 7.99,
+    "debut": 4.62,
+    "fin": 8.15,
     "note": "chevauche la réplique précédente : début et fin de la précédente donnés par le placement"
    }
   ]
@@ -143,35 +143,35 @@
  {
   "scene": 5,
   "titre": "Le VTC",
-  "duree": 8,
-  "duree_mp4": 8.0,
+  "duree": 7,
+  "duree_mp4": 7.0,
   "repliques": [
    {
     "n": 1,
     "perso": "passager",
     "voix": "Lucas",
-    "source": "s5_passager_lot2_prise01_Lucas.wav",
+    "source": "s5_passager_lot2_prise02_Lucas.wav",
     "texte": "Vous voulez deviner mon artiste préféré de l'année ?",
     "debut": 1.01,
-    "fin": 3.33
+    "fin": 3.24
    },
    {
     "n": 2,
     "perso": "chauffeur",
-    "voix": "Bass",
-    "source": "s5_chauffeur_lot2_prise01_Bass.wav",
-    "texte": "Non merci.",
-    "debut": 3.64,
-    "fin": 4.55
+    "voix": "Sid",
+    "source": "s5_chauffeur_lot2_prise01_Sid.wav",
+    "texte": "Non. (« Non merci. » raccourci à la demande d'Aurélien)",
+    "debut": 3.56,
+    "fin": 3.85
    },
    {
     "n": 4,
     "perso": "passager",
     "voix": "Lucas",
-    "source": "s5_passager_lot2_prise01_Lucas.wav",
+    "source": "s5_passager_lot2_prise02_Lucas.wav",
     "texte": "C'est Jul.",
-    "debut": 5.56,
-    "fin": 6.14
+    "debut": 4.86,
+    "fin": 5.45
    }
   ]
  }
