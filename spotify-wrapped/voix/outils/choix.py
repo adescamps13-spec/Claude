@@ -49,7 +49,11 @@ PRISES = {
         "s5_passager_lot2_prise01_Lucas": [(0.00, 2.39), (4.90, 5.56)],
         "s5_passager_lot2_prise02_Lucas": [(0.00, 2.33), (5.56, 6.21)],
         "s5_passager_lot2_prise03_Lucas": [(0.00, 2.39), (4.39, 5.49)]}),
-    (5, "chauffeur"): dict(retenue="s5_chauffeur_lot2_prise01_Sid", fenetres={
+    (5, "chauffeur"): dict(retenue="s5_chauffeur_lot2c_prise01_Sid", fenetres={
+        # Lot 2c : « Non. » seul, sec et désintéressé (Aurélien). Le modèle le dit deux fois : 1re occurrence.
+        "s5_chauffeur_lot2c_prise01_Sid": [(0.00, 0.52)],
+        "s5_chauffeur_lot2c_prise02_Sid": [(0.00, 0.52)],
+        "s5_chauffeur_lot2c_prise03_Sid": [(0.00, 0.52)],
         "s5_chauffeur_lot2_prise01_Bass": [(0.13, 1.04)],   # répète : 1re occurrence
         "s5_chauffeur_lot2_prise01_Sid": [(0.29, 0.42)],   # « Non » seul (Aurélien) : l'extrait finit à 0,47 s, avant le « m » (0,47-0,51) et le « è » (0,52-0,58) de « merci »
         "s5_chauffeur_lot2_prise01_Isac": [(0.14, 0.91)]}),

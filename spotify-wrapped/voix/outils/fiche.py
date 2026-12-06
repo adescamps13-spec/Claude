@@ -99,7 +99,7 @@ SCENES = {
              texte="Vous voulez deviner mon artiste préféré de l'année ?",
              tagged="[leaning forward from the back seat, hopeful and a little too eager] Vous voulez deviner mon artiste préféré de l'année ?"),
         dict(n=2, perso="chauffeur", script="Non. (« Non merci. » raccourci à la demande d'Aurélien)", texte="Non.",
-             tagged="[big man, calm and unbothered, eyes on the road, courteous and final] Non merci."),
+             tagged="[curt, uninterested] Non."),
         dict(n=4, perso="passager", script="C'est Jul.", texte="C'est Djoul.",
              tagged="[blurting it out quickly under his breath, he just can't hold it in] C'est Djoul."),
     ]),
