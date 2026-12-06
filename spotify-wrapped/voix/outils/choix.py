@@ -51,7 +51,7 @@ PRISES = {
         "s5_passager_lot2_prise03_Lucas": [(0.00, 2.39), (4.39, 5.49)]}),
     (5, "chauffeur"): dict(retenue="s5_chauffeur_lot2_prise01_Sid", fenetres={
         "s5_chauffeur_lot2_prise01_Bass": [(0.13, 1.04)],   # répète : 1re occurrence
-        "s5_chauffeur_lot2_prise01_Sid": [(0.29, 0.53)],   # « Non » seul (Aurélien) : l'extrait finit à 0,58 s, avant le « m » de « merci » (0,59 s)
+        "s5_chauffeur_lot2_prise01_Sid": [(0.29, 0.42)],   # « Non » seul (Aurélien) : l'extrait finit à 0,47 s, avant le « m » (0,47-0,51) et le « è » (0,52-0,58) de « merci »
         "s5_chauffeur_lot2_prise01_Isac": [(0.14, 0.91)]}),
 }
 

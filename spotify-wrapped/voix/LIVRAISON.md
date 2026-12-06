@@ -39,7 +39,7 @@ Fichiers : `prises/s[scène]_[personnage]_lot2_prise[nn]_[voix].wav`. ★ = choi
 | Sabrina | ★ | oui | ✗ « je lui ai dit » | |
 | Aurélie | ✗ « Ah merde, oui » | ★ | oui | |
 | Lucas | oui | ★ | oui | « C'est Djoul » est dit deux fois. Aurélien garde la 2e, celle de la fin de la prise 2. |
-| Chauffeur | Bass | Sid ★ | Isac | Une prise par voix. Aurélien garde Sid et seulement le « Non » : coupé à 0,58 s, avant le « m » de « merci ». |
+| Chauffeur | Bass | Sid ★ | Isac | Une prise par voix. Aurélien garde Sid et seulement le « Non » : coupé à 0,47 s, avant le « m » de « merci » (une 1re coupe à 0,58 s laissait entendre « mè »). |
 
 **Changer une prise :** dans `outils/choix.py`, mettre un autre nom de fichier dans `retenue`, puis lancer `python3 outils/pistes.py`. Les pistes, les MP4 et les timecodes se refont seuls.
 
@@ -81,13 +81,13 @@ La réplique 1 chevauche la 0 d'un dixième : elle coupe la parole. silencedetec
 | Réplique | Voix | Début | Fin |
 |---|---|---|---|
 | 1. passager « Vous voulez deviner mon artiste préféré de l'année ? » | Lucas | 1,01 | 3,24 |
-| 2. chauffeur « Non. » | Sid | 3,56 | 3,85 |
-| 4. passager « C'est Jul. » | Lucas | 4,86 | 5,45 |
+| 2. chauffeur « Non. » | Sid | 3,56 | 3,74 |
+| 4. passager « C'est Jul. » | Lucas | 4,75 | 5,34 |
 
 ## À trancher ou à écouter
 
 1. **Nathalie (lot 2b)** : 3 nouvelles prises de « Trente ans ?.. », jouées sans conviction. La prise 01 est dans la piste en attendant ton choix.
-2. **« Non » du chauffeur** : coupé juste avant « merci ». Vérifier à l'oreille qu'il ne reste pas d'amorce du « m ».
+2. **« Non » du chauffeur** : coupé juste avant « merci ». Recoupé à 0,47 s : la 1re coupe laissait entendre « mè ». À réécouter.
 3. **Scène 4** : le texte s'arrête sur « …si vraiment tu veux qu'on parte en… ». Si tu veux « que ça parte en… », il faut regénérer Sabrina.
 4. **Le texte modifié à ta demande** : « Mmh. » au lieu de « Ah. » (S3), et « Non. » au lieu de « Non merci. » (S5).
 

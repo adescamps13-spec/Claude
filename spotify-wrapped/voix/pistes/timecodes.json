@@ -162,7 +162,7 @@
     "source": "s5_chauffeur_lot2_prise01_Sid.wav",
     "texte": "Non. (« Non merci. » raccourci à la demande d'Aurélien)",
     "debut": 3.56,
-    "fin": 3.85
+    "fin": 3.74
    },
    {
     "n": 4,
@@ -170,8 +170,8 @@
     "voix": "Lucas",
     "source": "s5_passager_lot2_prise02_Lucas.wav",
     "texte": "C'est Jul.",
-    "debut": 4.86,
-    "fin": 5.45
+    "debut": 4.75,
+    "fin": 5.34
    }
   ]
  }
