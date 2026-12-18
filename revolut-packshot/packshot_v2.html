@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Packshot Revolut v2</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: #000; }
+  .abs { position: absolute; will-change: transform, opacity; }
+
+  /* ---------- phone ---------- */
+  #phone { width: 410px; height: 850px; border-radius: 66px; padding: 12px;
+    background: linear-gradient(160deg, #4a4d55 0%, #1b1c20 30%, #0c0c0e 60%, #3a3c43 100%);
+    box-shadow: 0 0 0 2px #0b0b0c inset, 0 60px 120px rgba(0,0,0,.8); }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 55px; overflow: hidden;
+    background: linear-gradient(180deg, #2449d8 0%, #2a2fb0 22%, #170f4a 48%, #08080c 70%); }
+  .island { position: absolute; top: 14px; left: 50%; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 5; }
+  .sb { position: absolute; top: 20px; left: 34px; right: 30px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .topbar { position: absolute; top: 70px; left: 22px; right: 22px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#ffb36b,#ff5f8f); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  .search { flex: 1; height: 38px; border-radius: 19px; background: rgba(255,255,255,.16); font-size: 15px; color: rgba(255,255,255,.75); display: flex; align-items: center; padding-left: 14px; }
+  .tb-ic { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.16); }
+  .bal { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+  .bal .lbl { font-size: 16px; color: rgba(255,255,255,.8); font-weight: 500; }
+  .bal .amt { font-size: 58px; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
+  .bal .amt small { font-size: 34px; }
+  .bal .pill { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 18px; background: rgba(255,255,255,.18); font-size: 15px; font-weight: 600; }
+  .actions { position: absolute; top: 340px; left: 22px; right: 22px; display: flex; justify-content: space-between; }
+  .act { width: 76px; text-align: center; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.9); }
+  .act .c { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.18); margin: 0 auto 8px; display: grid; place-items: center; font-size: 26px; }
+  .tx { position: absolute; top: 440px; left: 14px; right: 14px; border-radius: 26px; background: rgba(28,28,34,.92); padding: 8px 16px; }
+  .row { display: flex; align-items: center; gap: 12px; height: 62px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .row:last-child { border-bottom: 0; }
+  .row .ri { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 16px; font-weight: 700; }
+  .row .rt { flex: 1; font-size: 16px; font-weight: 600; }
+  .row .rt div { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .row .rv { font-size: 16px; font-weight: 600; }
+  .pos { color: #3ddc97; }
+  .tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 88px; background: rgba(12,12,16,.96); display: flex; justify-content: space-around; padding-top: 16px; }
+  .tabbar span { width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.22); }
+  .tabbar span.on { background: #fff; }
+  #glow { position: absolute; left: 50%; top: 50%; width: 1100px; height: 1100px; margin: -550px 0 0 -550px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(36,73,216,.35) 0%, rgba(36,73,216,0) 62%); }
+
+  /* ---------- end card ---------- */
+  .grad-text { background: linear-gradient(92deg, #ffffff 0%, #cfd8ff 45%, #9db4ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #cells { position: absolute; left: 0; right: 0; top: 640px; display: flex; justify-content: center; gap: 18px; }
+  .cell { position: relative; width: 268px; height: 152px; border-radius: 28px; padding: 22px 24px; overflow: hidden;
+    background: #111114; border: 1px solid rgba(255,255,255,.10); }
+  .cell .ic { position: relative; z-index: 2; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255,255,255,.08); }
+  .cell .ic svg { width: 24px; height: 24px; }
+  .cell .lb { position: absolute; left: 24px; bottom: 20px; font-size: 25px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; color: rgba(255,255,255,.38); }
+  .cell .fill { position: absolute; inset: 0; background: #fff; opacity: 0; }
+  .cell .lbk { position: absolute; left: 24px; bottom: 20px; font-size: 25px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; color: #000; opacity: 0; }
+  #legal { font-size: 15px; color: rgba(255,255,255,.4); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="glow" class="abs"></div>
+
+  <!-- the app -->
+  <div id="phoneWrap" class="abs" style="left:755px;top:115px;width:410px;height:850px">
+    <div id="phone">
+      <div id="screen">
+        <div class="island"></div>
+        <div class="sb"><span>9:41</span><span>5G ▮</span></div>
+        <div class="topbar"><div class="avatar">PB</div><div class="search">⌕ Rechercher</div><div class="tb-ic"></div><div class="tb-ic"></div></div>
+        <div class="bal">
+          <div class="lbl">Personnel · EUR</div>
+          <div class="amt" id="amt">2 480<small>,50 €</small></div>
+          <div class="pill">Comptes</div>
+        </div>
+        <div class="actions">
+          <div class="act"><div class="c">+</div>Ajouter</div>
+          <div class="act"><div class="c">⇄</div>Transférer</div>
+          <div class="act"><div class="c">≡</div>Détails</div>
+          <div class="act"><div class="c">···</div>Plus</div>
+        </div>
+        <div class="tx">
+          <div class="row"><div class="ri" style="background:#2fbf71">€</div><div class="rt">Salaire<div>Aujourd'hui, 08:02</div></div><div class="rv pos">+2 350,00 €</div></div>
+          <div class="row"><div class="ri" style="background:#e5483f">C</div><div class="rt">Courses<div>Hier, 19:14</div></div><div class="rv">−23,40 €</div></div>
+          <div class="row"><div class="ri" style="background:#3b6cff">$</div><div class="rt">Change EUR → USD<div>Lun., 11:30</div></div><div class="rv">−150,00 €</div></div>
+          <div class="row"><div class="ri" style="background:#8a4dff">⌂</div><div class="rt">Coffre Vacances<div>Dim., 10:00</div></div><div class="rv">−50,00 €</div></div>
+        </div>
+        <div class="tabbar"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- end card -->
+  <img id="logo" class="abs" src="assets/revolut_logo_white.png" style="left:50%;top:268px;width:640px;margin-left:-320px">
+  <div id="tag" class="abs" style="left:0;right:0;top:470px;text-align:center;font-size:56px;font-weight:600;letter-spacing:-0.03em">L'app financière <span class="grad-text">tout-en-un.</span></div>
+  <div id="cells">
+    <div class="cell" id="c0"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg></div><div class="lb">Compte courant</div><div class="lbk">Compte courant</div></div>
+    <div class="cell" id="c1"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><div class="lb">Achat de devises</div><div class="lbk">Achat de devises</div></div>
+    <div class="cell" id="c2"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><circle cx="12" cy="15" r="1.6"/></svg></div><div class="lb">Épargne</div><div class="lbk">Épargne</div></div>
+    <div class="cell" id="c3"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></div><div class="lb">Investissement</div><div class="lbk">Investissement</div></div>
+    <div class="cell" id="c4"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></div><div class="lb">Comptes pro</div><div class="lbk">Comptes pro</div></div>
+  </div>
+  <div id="legal" class="abs" style="left:0;right:0;bottom:46px;text-align:center">Investir comporte un risque de perte en capital.</div>
+</div>
+
+<script>
+// Cue times (s, relative to the start of the packshot). Overridable: render.js passes window.CUES.
+const C = Object.assign({
+  start: 0,        // cut from Patrick to the app ("Pour votre argent" starts at -0.26)
+  alors: 2.2,      // "Alors choisissez Revolut" -> logo
+  app: 3.25,       // "l'app financière tout-en-un"
+  cells: [5.10, 5.78, 6.82, 7.46, 8.59], // compte courant, achat de devise, épargne, investissement, comptes pro
+  voEnd: 8.98,
+  hold: 1.6
+}, window.CUES || {});
+const END = C.voEnd + C.hold;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, s, d) => clamp((t - s) / d);
+const eOut = x => 1 - Math.pow(1 - x, 4);
+const eInOut = x => x < .5 ? 8 * x ** 4 : 1 - Math.pow(-2 * x + 2, 4) / 2;
+const $ = id => document.getElementById(id);
+function set(el, { x = 0, y = 0, s = 1, o = 1, b = 0 } = {}) {
+  el.style.transform = `translate3d(${x}px,${y}px,0) scale(${s})`;
+  el.style.opacity = o;
+  el.style.filter = b > 0.05 ? `blur(${b}px)` : 'none';
+}
+
+window.render = function (t) {
+  // ---- the app: rises in, then slides away on "Alors choisissez Revolut"
+  const pin = eOut(prog(t, C.start, 0.9));
+  const pout = eInOut(prog(t, C.alors - 0.15, 0.55));
+  set($('phoneWrap'), { y: lerp(520, 0, pin) + pout * 700, s: lerp(1.04, 1, pin) * lerp(1, .9, pout), o: clamp(pin * 2) * (1 - pout), b: pout * 6 });
+  set($('glow'), { o: pin * (1 - pout) * 0.9, s: lerp(.8, 1, pin) });
+  const cnt = eOut(prog(t, C.start + 0.2, 1.4));
+  const v = lerp(1130.5, 2480.5, cnt).toFixed(2).split('.');
+  $('amt').innerHTML = v[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + `<small>,${v[1]} €</small>`;
+
+  // ---- logo + tagline
+  const l = eOut(prog(t, C.alors + 0.15, 0.8));
+  set($('logo'), { y: lerp(36, 0, l), o: l, b: (1 - l) * 14, s: lerp(.96, 1, l) });
+  const g = eOut(prog(t, C.app - 0.05, 0.7));
+  set($('tag'), { y: lerp(30, 0, g), o: g, b: (1 - g) * 12 });
+
+  // ---- cells: appear dim together, then each lights up on its word
+  const ci = eOut(prog(t, C.app + 0.25, 0.7));
+  set($('cells'), { y: lerp(40, 0, ci), o: ci, b: (1 - ci) * 10 });
+  C.cells.forEach((ct, i) => {
+    const el = $('c' + i);
+    const on = eOut(prog(t, ct - 0.06, 0.25));                         // flash to white
+    const next = i < 4 ? C.cells[i + 1] : C.voEnd + 0.25;
+    const settle = eInOut(prog(t, next - 0.06, 0.45));                  // settle to "lit" dark
+    const pop = Math.sin(clamp((t - ct + 0.06) / 0.35) * Math.PI) * 0.05;
+    el.style.transform = `scale(${1 + pop})`;
+    el.querySelector('.fill').style.opacity = on * (1 - settle);
+    el.querySelector('.lbk').style.opacity = on * (1 - settle);
+    el.querySelector('.lb').style.color = `rgba(255,255,255,${lerp(.38, 1, on)})`;
+    el.querySelector('.lb').style.opacity = 1 - on * (1 - settle);
+    el.style.background = settle > 0 ? `rgb(${lerp(17, 30, settle)},${lerp(17, 30, settle)},${lerp(20, 36, settle)})` : '#111114';
+    el.style.borderColor = `rgba(255,255,255,${lerp(.10, .22, on)})`;
+    const ic = el.querySelector('.ic');
+    ic.style.background = on > 0 ? `linear-gradient(145deg, rgba(61,116,255,${on}), rgba(138,77,255,${on}))` : 'rgba(255,255,255,.08)';
+    ic.querySelector('svg').style.stroke = settle > 0 || on < .5 ? '#fff' : '#fff';
+  });
+
+  set($('legal'), { o: eOut(prog(t, C.voEnd, 0.6)) });
+};
+window.DURATION = END;
+render(0);
+</script>
+</body>
+</html>

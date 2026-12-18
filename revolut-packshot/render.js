@@ -7,7 +7,7 @@ const path = require('path'); const fs = require('fs');
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  await page.goto('file://' + path.resolve(__dirname, 'packshot.html'));
+  await page.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'packshot.html'));
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   const dur = await page.evaluate(() => window.DURATION);
