@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Packshot Revolut</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050507; }
+  body { font-family: "Inter Display", "Inter", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: absolute; inset: 0; overflow: hidden; background: #050507; }
+  .abs { position: absolute; will-change: transform, opacity; }
+
+  /* ---------- background ---------- */
+  .orb { position: absolute; border-radius: 50%; filter: blur(110px); mix-blend-mode: screen; }
+  #grid { position: absolute; inset: -200px; opacity: 0;
+    background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 75%);
+            mask-image: radial-gradient(ellipse 60% 55% at 50% 50%, #000 0%, transparent 75%); }
+  #grain { position: absolute; inset: 0; opacity: .07; pointer-events: none; mix-blend-mode: overlay; }
+  #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 75% at 50% 50%, transparent 55%, rgba(0,0,0,.75) 100%); }
+
+  /* ---------- type ---------- */
+  .h1 { font-weight: 700; letter-spacing: -0.035em; line-height: 1.0; }
+  .line { display: block; white-space: nowrap; }
+  .grad-text { background: linear-gradient(92deg, #ffffff 0%, #cfd8ff 40%, #9db4ff 70%, #c9a6ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* feature list */
+  .feat { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 22px; height: 64px; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; white-space: nowrap; }
+  .ico { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; flex: none;
+    background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,255,255,.04)); border: 1px solid rgba(255,255,255,.16); }
+  .ico svg { width: 28px; height: 28px; }
+
+  /* ---------- phone ---------- */
+  #phone { width: 410px; height: 850px; border-radius: 66px; padding: 12px;
+    background: linear-gradient(160deg, #4a4d55 0%, #1b1c20 30%, #0c0c0e 60%, #3a3c43 100%);
+    box-shadow: 0 0 0 2px #0b0b0c inset, 0 60px 120px rgba(0,0,0,.65), 0 0 120px rgba(70,110,255,.25); }
+  #screen { position: relative; width: 100%; height: 100%; border-radius: 55px; overflow: hidden;
+    background: linear-gradient(180deg, #2449d8 0%, #2a2fb0 22%, #170f4a 48%, #08080c 70%); }
+  .island { position: absolute; top: 14px; left: 50%; width: 118px; height: 34px; margin-left: -59px; border-radius: 20px; background: #000; z-index: 5; }
+  .sb { position: absolute; top: 20px; left: 34px; right: 30px; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; }
+  .topbar { position: absolute; top: 70px; left: 22px; right: 22px; display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg,#ffb36b,#ff5f8f); font-size: 15px; font-weight: 700; display: grid; place-items: center; }
+  .search { flex: 1; height: 38px; border-radius: 19px; background: rgba(255,255,255,.16); font-size: 15px; color: rgba(255,255,255,.75); display: flex; align-items: center; padding-left: 14px; gap: 8px; }
+  .tb-ic { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,.16); }
+  .bal { position: absolute; top: 150px; left: 0; right: 0; text-align: center; }
+  .bal .lbl { font-size: 16px; color: rgba(255,255,255,.8); font-weight: 500; }
+  .bal .amt { font-size: 58px; font-weight: 700; letter-spacing: -0.03em; margin-top: 6px; }
+  .bal .amt small { font-size: 34px; }
+  .bal .pill { display: inline-block; margin-top: 14px; padding: 8px 18px; border-radius: 18px; background: rgba(255,255,255,.18); font-size: 15px; font-weight: 600; }
+  .actions { position: absolute; top: 340px; left: 22px; right: 22px; display: flex; justify-content: space-between; }
+  .act { width: 76px; text-align: center; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.9); }
+  .act .c { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.18); margin: 0 auto 8px; display: grid; place-items: center; font-size: 26px; font-weight: 400; }
+  .tx { position: absolute; top: 440px; left: 14px; right: 14px; border-radius: 26px; background: rgba(28,28,34,.92); padding: 8px 16px; }
+  .row { display: flex; align-items: center; gap: 12px; height: 62px; border-bottom: 1px solid rgba(255,255,255,.06); }
+  .row:last-child { border-bottom: 0; }
+  .row .ri { width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 16px; font-weight: 700; }
+  .row .rt { flex: 1; font-size: 16px; font-weight: 600; }
+  .row .rt div { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); margin-top: 2px; }
+  .row .rv { font-size: 16px; font-weight: 600; }
+  .pos { color: #3ddc97; }
+  .tabbar { position: absolute; bottom: 0; left: 0; right: 0; height: 88px; background: rgba(12,12,16,.96); display: flex; justify-content: space-around; padding-top: 16px; }
+  .tabbar span { width: 26px; height: 26px; border-radius: 8px; background: rgba(255,255,255,.22); }
+  .tabbar span.on { background: #fff; }
+
+  /* ---------- widgets ---------- */
+  .glass { border-radius: 28px; padding: 22px 24px; background: linear-gradient(150deg, rgba(40,42,58,.78), rgba(16,16,24,.78));
+    border: 1px solid rgba(255,255,255,.14); box-shadow: 0 30px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.12);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
+  .w-k { font-size: 15px; font-weight: 500; color: rgba(255,255,255,.6); letter-spacing: .01em; }
+  .w-v { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
+  .w-s { font-size: 15px; color: rgba(255,255,255,.7); margin-top: 6px; }
+
+  .card { width: 360px; height: 228px; border-radius: 22px; padding: 22px 24px; overflow: hidden; }
+  .card .chip { position: absolute; left: 26px; top: 92px; width: 46px; height: 36px; border-radius: 8px; background: linear-gradient(135deg,#e9d9a8,#b39a5c); }
+  .card .num { position: absolute; left: 26px; bottom: 22px; font-size: 18px; letter-spacing: .14em; font-weight: 500; opacity: .9; }
+  .card .tag { position: absolute; right: 22px; top: 22px; font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 12px; background: rgba(255,255,255,.22); }
+  .card .logo { position: absolute; left: 26px; top: 24px; height: 26px; }
+  .card .net { position: absolute; right: 24px; bottom: 18px; width: 58px; height: 36px; }
+  .card .net i { position: absolute; top: 0; width: 36px; height: 36px; border-radius: 50%; }
+  .card-metal { background: linear-gradient(125deg, #2b2d33 0%, #4b4f58 28%, #16171a 55%, #3d4048 80%, #1d1e22 100%); box-shadow: 0 40px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.25); }
+  .card-virt { background: linear-gradient(120deg, #2f6bff 0%, #7a3cff 45%, #ff4fa3 100%); box-shadow: 0 40px 80px rgba(60,40,200,.45), inset 0 1px 0 rgba(255,255,255,.35); }
+
+  .cur { display: inline-flex; align-items: center; gap: 10px; height: 54px; padding: 0 20px 0 8px; border-radius: 27px; font-size: 20px; font-weight: 600;
+    background: rgba(30,32,44,.85); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 20px 40px rgba(0,0,0,.45); white-space: nowrap; }
+  .cur b { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 19px; font-weight: 700; }
+
+  .bar { height: 10px; border-radius: 5px; background: rgba(255,255,255,.12); margin-top: 14px; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg,#4f8bff,#a66bff); }
+
+  /* end card */
+  .pill-end { display: inline-flex; align-items: center; height: 50px; padding: 0 22px; border-radius: 25px; font-size: 21px; font-weight: 600;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); white-space: nowrap; }
+  #legal { font-size: 15px; color: rgba(255,255,255,.45); letter-spacing: .01em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <!-- background -->
+  <div id="bg" class="abs" style="inset:0">
+    <div class="orb" id="orbA" style="width:900px;height:900px;background:radial-gradient(circle,#1f5bff 0%,rgba(31,91,255,0) 70%)"></div>
+    <div class="orb" id="orbB" style="width:800px;height:800px;background:radial-gradient(circle,#7b3cff 0%,rgba(123,60,255,0) 70%)"></div>
+    <div class="orb" id="orbC" style="width:650px;height:650px;background:radial-gradient(circle,#ff3fa0 0%,rgba(255,63,160,0) 70%)"></div>
+    <div class="orb" id="orbD" style="width:600px;height:600px;background:radial-gradient(circle,#21d4fd 0%,rgba(33,212,253,0) 70%)"></div>
+    <div id="grid"></div>
+  </div>
+
+  <!-- S1 : punchline -->
+  <div id="s1" class="abs h1" style="left:0;right:0;top:395px;text-align:center;font-size:132px">
+    <span class="line" id="s1a">Pour votre argent,</span>
+    <span class="line grad-text" id="s1b" style="margin-top:12px">c'est pareil.</span>
+  </div>
+
+  <!-- S2 : big logo -->
+  <div id="s2" class="abs" style="left:50%;top:50%;width:1000px;height:246px;margin-left:-500px;margin-top:-123px">
+    <div id="s2kick" class="abs" style="left:0;right:0;top:-92px;text-align:center;font-size:40px;font-weight:600;letter-spacing:-0.01em;color:rgba(255,255,255,.85)">Choisissez</div>
+    <div id="s2mask" class="abs" style="inset:0;overflow:hidden">
+      <img id="s2logo" src="assets/revolut_logo_white.png" style="width:1000px;display:block">
+    </div>
+  </div>
+
+  <!-- S3/S4 : left column -->
+  <div id="left" class="abs" style="left:150px;top:150px;width:760px">
+    <img id="lLogo" class="abs" src="assets/revolut_logo_white.png" style="left:0;top:0;height:52px">
+    <div id="lHead" class="abs h1" style="left:0;top:108px;font-size:78px">
+      <span class="line" id="lh1">L'app financière</span>
+      <span class="line grad-text" id="lh2" style="margin-top:6px">tout-en-un.</span>
+    </div>
+    <div id="feats" class="abs" style="left:0;top:330px">
+      <div class="feat" id="f0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg></span>Compte courant</div>
+      <div class="feat" id="f1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M2.5 10h19M6 15h4"/></svg></span>Cartes physiques &amp; virtuelles</div>
+      <div class="feat" id="f2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></span>Paiements multi-devises</div>
+      <div class="feat" id="f3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/><circle cx="12" cy="15" r="1.6"/></svg></span>Épargne</div>
+      <div class="feat" id="f4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span>Investissements</div>
+      <div class="feat" id="f5"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18"/></svg></span>Outils pour indépendants</div>
+    </div>
+  </div>
+
+  <!-- S3/S4 : right side (phone + widgets) -->
+  <div id="right" class="abs" style="left:0;top:0;width:1920px;height:1080px;perspective:2200px">
+
+    <!-- cards behind the phone -->
+    <div id="cardMetal" class="abs card card-metal" style="left:1235px;top:300px">
+      <img class="logo" src="assets/revolut_logo_white.png">
+      <div class="chip"></div>
+      <div class="num">•••• 4821</div>
+      <div class="net"><i style="left:0;background:rgba(255,255,255,.55)"></i><i style="left:22px;background:rgba(255,255,255,.3)"></i></div>
+    </div>
+    <div id="cardVirt" class="abs card card-virt" style="left:1235px;top:300px">
+      <img class="logo" src="assets/revolut_logo_white.png">
+      <div class="tag">Virtuelle</div>
+      <div class="num">•••• 0917</div>
+      <div class="net"><i style="left:0;background:rgba(255,255,255,.6)"></i><i style="left:22px;background:rgba(255,255,255,.35)"></i></div>
+    </div>
+
+    <div id="phoneWrap" class="abs" style="left:1150px;top:115px;width:410px;height:850px;transform-style:preserve-3d">
+      <div id="phone">
+        <div id="screen">
+          <div class="island"></div>
+          <div class="sb"><span>9:41</span><span>5G ▮</span></div>
+          <div class="topbar"><div class="avatar">PB</div><div class="search">⌕ Rechercher</div><div class="tb-ic"></div><div class="tb-ic"></div></div>
+          <div class="bal">
+            <div class="lbl">Personnel · EUR</div>
+            <div class="amt" id="amt">2 480<small>,50 €</small></div>
+            <div class="pill">Comptes</div>
+          </div>
+          <div class="actions">
+            <div class="act"><div class="c">+</div>Ajouter</div>
+            <div class="act"><div class="c">⇄</div>Transférer</div>
+            <div class="act"><div class="c">≡</div>Détails</div>
+            <div class="act"><div class="c">···</div>Plus</div>
+          </div>
+          <div class="tx">
+            <div class="row"><div class="ri" style="background:#2fbf71">€</div><div class="rt">Salaire<div>Aujourd'hui, 08:02</div></div><div class="rv pos">+2 350,00 €</div></div>
+            <div class="row"><div class="ri" style="background:#e5483f">C</div><div class="rt">Courses<div>Hier, 19:14</div></div><div class="rv">−23,40 €</div></div>
+            <div class="row"><div class="ri" style="background:#3b6cff">$</div><div class="rt">Change EUR → USD<div>Lun., 11:30</div></div><div class="rv">−150,00 €</div></div>
+            <div class="row"><div class="ri" style="background:#8a4dff">⌂</div><div class="rt">Coffre Vacances<div>Dim., 10:00</div></div><div class="rv">−50,00 €</div></div>
+          </div>
+          <div class="tabbar"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- widgets in front -->
+    <div id="wCompte" class="abs glass" style="left:850px;top:250px;width:330px">
+      <div class="w-k">Compte courant · EUR</div>
+      <div class="w-v" style="font-size:24px;letter-spacing:.02em">FR76 •••• 4821</div>
+      <div class="w-s"><span class="pos">●</span>&nbsp; Salaire reçu &nbsp;<b class="pos">+2 350,00 €</b></div>
+    </div>
+
+    <div id="wCur" class="abs" style="left:1530px;top:540px;width:330px;height:300px">
+      <div id="cur0" class="abs cur" style="left:40px;top:0"><b style="background:#3b6cff">€</b>EUR</div>
+      <div id="cur1" class="abs cur" style="left:150px;top:68px"><b style="background:#2fbf71">$</b>USD</div>
+      <div id="cur2" class="abs cur" style="left:20px;top:136px"><b style="background:#8a4dff">£</b>GBP</div>
+      <div id="cur3" class="abs cur" style="left:160px;top:204px"><b style="background:#ff4f7b">¥</b>JPY</div>
+    </div>
+    <div id="wFx" class="abs glass" style="left:850px;top:505px;width:300px">
+      <div class="w-k">Taux en temps réel</div>
+      <div class="w-v">1 € = 1,08 $</div>
+      <div class="w-s">Payez dans plus de 150 devises</div>
+    </div>
+
+    <div id="wSave" class="abs glass" style="left:870px;top:705px;width:320px">
+      <div class="w-k">Coffre · Vacances</div>
+      <div class="w-v">1 250,00 €</div>
+      <div class="bar"><i id="saveBar" style="width:62%"></i></div>
+      <div class="w-s">Objectif 2 000 €</div>
+    </div>
+
+    <div id="wInv" class="abs glass" style="left:1580px;top:700px;width:310px">
+      <div style="display:flex;justify-content:space-between;align-items:baseline">
+        <div class="w-k">Portefeuille</div><div class="pos" style="font-size:18px;font-weight:700">▲ 12,4 %</div>
+      </div>
+      <div class="w-v">8 920,15 €</div>
+      <svg id="spark" viewBox="0 0 280 70" style="width:262px;height:70px;margin-top:8px;display:block">
+        <defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3ddc97" stop-opacity=".35"/><stop offset="1" stop-color="#3ddc97" stop-opacity="0"/></linearGradient>
+        <clipPath id="sclip"><rect id="sclipr" x="0" y="0" width="280" height="70"/></clipPath></defs>
+        <g clip-path="url(#sclip)">
+          <path d="M0,58 L20,52 L40,55 L60,44 L80,47 L100,36 L120,40 L140,30 L160,33 L180,22 L200,26 L220,15 L240,19 L260,8 L280,6 L280,70 L0,70Z" fill="url(#sg)"/>
+          <path d="M0,58 L20,52 L40,55 L60,44 L80,47 L100,36 L120,40 L140,30 L160,33 L180,22 L200,26 L220,15 L240,19 L260,8 L280,6" fill="none" stroke="#3ddc97" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+
+    <div id="wPro" class="abs glass" style="left:1540px;top:130px;width:340px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div class="w-k">Compte Pro</div>
+        <div style="font-size:13px;font-weight:700;padding:5px 10px;border-radius:10px;background:rgba(61,220,151,.18);color:#3ddc97">PAYÉE ✓</div>
+      </div>
+      <div class="w-v" style="font-size:26px">Facture #0042</div>
+      <div class="w-s">Studio Martin · <b style="color:#fff">+1 800,00 €</b></div>
+    </div>
+  </div>
+
+  <!-- S5 : end card -->
+  <div id="end" class="abs" style="left:0;right:0;top:0;bottom:0">
+    <img id="eLogo" class="abs" src="assets/revolut_logo_white.png" style="left:50%;top:330px;width:780px;margin-left:-390px">
+    <div id="eTag" class="abs h1" style="left:0;right:0;top:560px;text-align:center;font-size:54px;font-weight:600;letter-spacing:-0.025em">L'app financière <span class="grad-text">tout-en-un.</span></div>
+    <div id="ePills" class="abs" style="left:0;right:0;top:680px;display:flex;justify-content:center;gap:14px">
+      <span class="pill-end" id="p0">Compte courant</span>
+      <span class="pill-end" id="p1">Cartes physiques &amp; virtuelles</span>
+      <span class="pill-end" id="p2">Multi-devises</span>
+      <span class="pill-end" id="p3">Épargne</span>
+      <span class="pill-end" id="p4">Investissements</span>
+      <span class="pill-end" id="p5">Pro</span>
+    </div>
+    <div id="legal" class="abs" style="left:0;right:0;bottom:44px;text-align:center">Investir comporte un risque de perte en capital.</div>
+  </div>
+
+  <canvas id="grain" width="960" height="540"></canvas>
+  <div id="vignette"></div>
+</div>
+
+<script>
+// ---------- timeline (seconds, relative to packshot start; VO starts at +0.30) ----------
+const VO = 0.30;
+const C = {
+  pour: VO + 0.00, pareil: VO + 1.03, choisissez: VO + 2.14, revolut: VO + 2.75, app: VO + 3.59,
+  compte: VO + 6.00, cartes: VO + 6.89, paie: VO + 8.37, epargne: VO + 10.00, invest: VO + 10.80,
+  outils: VO + 11.74, voEnd: VO + 12.89
+};
+const END = 15.5;
+
+// ---------- helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, s, d) => clamp((t - s) / d);
+const eOut = x => 1 - Math.pow(1 - x, 4);              // quart out
+const eExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const eInOut = x => x < .5 ? 8 * x * x * x * x : 1 - Math.pow(-2 * x + 2, 4) / 2;
+const eBack = x => { const c1 = 1.5, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const $ = id => document.getElementById(id);
+function set(el, { x = 0, y = 0, s = 1, r = 0, rx = 0, ry = 0, o = 1, b = 0, z = 0 } = {}) {
+  el.style.transform = `translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotate(${r}deg) scale(${s})`;
+  el.style.opacity = o;
+  el.style.filter = b > 0.05 ? `blur(${b}px)` : 'none';
+}
+// entrance: rises in with blur; exit: fades/lifts out
+function inOut(t, tin, tout, dIn = .6, dOut = .45, dy = 40) {
+  const a = eOut(prog(t, tin, dIn));
+  const b = tout == null ? 0 : eInOut(prog(t, tout, dOut));
+  return { y: lerp(dy, 0, a) - b * dy * 0.8, o: a * (1 - b), b: (1 - a) * 14 + b * 10 };
+}
+
+// ---------- grain (static per frame, seeded) ----------
+const g = $('grain').getContext('2d');
+const img = g.createImageData(960, 540);
+function grain(seed) {
+  let s = seed * 9301 + 49297;
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) { s = (s * 1103515245 + 12345) & 0x7fffffff; const v = (s >> 16) & 255; d[i] = d[i+1] = d[i+2] = v; d[i+3] = 255; }
+  g.putImageData(img, 0, 0);
+}
+$('grain').style.width = '1920px'; $('grain').style.height = '1080px';
+
+// ---------- render ----------
+window.render = function (t, frame = 0) {
+  grain(frame % 12);
+
+  // background orbs drift
+  const endK = eInOut(prog(t, C.voEnd + 0.05, 0.6));
+  const orb = (id, cx, cy, ax, ay, f, ph, sc) => set($(id), { x: cx + Math.sin(t * f + ph) * ax - 0, y: cy + Math.cos(t * f * .8 + ph) * ay, s: sc, o: 1 });
+  const bgIn = eOut(prog(t, 0, 1.2));
+  $('bg').style.opacity = 0.55 + 0.45 * bgIn;
+  orb('orbA', lerp(-300, 500, endK) + 0, lerp(300, 180, endK), 160, 90, .35, 0, 1.0);
+  orb('orbB', lerp(1250, 700, endK), lerp(-200, 120, endK), 140, 120, .28, 1.4, 1.0);
+  orb('orbC', lerp(1400, 900, endK), lerp(620, 360, endK), 120, 80, .31, 2.6, 0.9);
+  orb('orbD', lerp(200, 300, endK), lerp(700, 500, endK), 140, 70, .25, 4.0, 0.8);
+  const gridO = 0.35 * eOut(prog(t, C.app - .2, 1)) * (1 - endK * .4);
+  $('grid').style.opacity = gridO;
+  $('grid').style.transform = `translateY(${-(t * 14) % 80}px)`;
+
+  // ---- S1 punchline
+  const s1out = C.choisissez - 0.10;
+  set($('s1a'), inOut(t, C.pour - 0.06, s1out, .55, .35, 46));
+  set($('s1b'), inOut(t, C.pareil - 0.06, s1out, .55, .35, 46));
+  $('s1').style.display = t < s1out + .5 ? 'block' : 'none';
+
+  // ---- S2 big logo
+  const kick = inOut(t, C.choisissez, C.app - 0.35, .5, .3, 24);
+  set($('s2kick'), kick);
+  const lw = eExpo(prog(t, C.revolut - 0.25, .7));                        // mask wipe in
+  const lOut = eInOut(prog(t, C.app - 0.35, .55));                        // fly to corner
+  $('s2mask').style.clipPath = `inset(0 ${(1 - lw) * 100}% 0 0)`;
+  set($('s2logo'), { x: lerp(-60, 0, lw), o: 1, s: 1 });
+  // move big logo to the left-column logo position (150,150) height 52 → scale 52/246
+  const sc = lerp(lerp(1.06, 1.0, eOut(prog(t, C.revolut - .25, 2))), 52 / 246, lOut);
+  const tx = lerp(0, (150 + 0.5 * 1000 * 52 / 246) - 960, lOut);
+  const ty = lerp(0, (150 + 26) - 540, lOut);
+  set($('s2'), { x: tx, y: ty, s: sc, o: 1 });
+  const s2vis = t > C.choisissez - .1 && t < C.app + 0.3;
+  $('s2').style.display = s2vis ? 'block' : 'none';
+  $('lLogo').style.opacity = t >= C.app + 0.2 ? 1 : 0;
+
+  // ---- left column
+  const leftOut = endK;
+  set($('left'), { x: -leftOut * 60, o: 1 - leftOut, b: leftOut * 8 });
+  $('left').style.display = t > C.app - .5 && endK < 1 ? 'block' : 'none';
+  set($('lh1'), inOut(t, C.app - 0.05, null, .6, 0, 40));
+  set($('lh2'), inOut(t, C.app + 0.35, null, .6, 0, 40));
+  const fT = [C.compte, C.cartes, C.paie, C.epargne, C.invest, C.outils];
+  fT.forEach((ft, i) => {
+    const a = eOut(prog(t, ft - .08, .5));
+    const next = i < 5 ? fT[i + 1] : C.voEnd + 0.2;
+    const dim = eInOut(prog(t, next - .1, .4));
+    const el = $('f' + i);
+    set(el, { x: lerp(-40, 0, a), y: i * 72, o: a * lerp(1, 0.42, dim), b: (1 - a) * 10 });
+    el.querySelector('.ico').style.background = dim < 0.5 && a > 0.5
+      ? 'linear-gradient(145deg,#3d74ff,#8a4dff)' : '';
+  });
+
+  // ---- phone
+  const pIn = eOut(prog(t, C.app + 0.05, 1.1));
+  const float = Math.sin(t * 1.3) * 8;
+  set($('phoneWrap'), {
+    y: lerp(900, 0, pIn) + float - endK * 60, ry: lerp(-28, -10, pIn) + Math.sin(t * .6) * 2, rx: lerp(18, 4, pIn),
+    r: lerp(6, 0, pIn), o: clamp(pIn * 1.4) * (1 - endK), s: lerp(1, .9, endK), b: endK * 10
+  });
+  $('phoneWrap').style.display = pIn > 0 && endK < 1 ? 'block' : 'none';
+  // balance counts up
+  const cnt = eOut(prog(t, C.app + 0.3, 1.8));
+  const v = Math.round(lerp(130.5, 2480.5, cnt) * 100) / 100;
+  const [ip, dp] = v.toFixed(2).split('.');
+  $('amt').innerHTML = ip.replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + `<small>,${dp} €</small>`;
+
+  // ---- widgets
+  const W = (id, tin, from, extra = {}) => {
+    const a = eBack(clamp(prog(t, tin, .65)));
+    const ao = eOut(prog(t, tin, .4));
+    const el = $(id);
+    el.style.display = ao > 0 && endK < 1 ? 'block' : 'none';
+    set(el, { x: lerp(from.x || 0, 0, a), y: lerp(from.y || 0, 0, a) + Math.sin(t * 1.1 + (extra.ph || 0)) * 5 - endK * 40,
+      s: lerp(from.s || .85, 1, a) * (1 - endK * .1), o: ao * (1 - endK), b: (1 - ao) * 10 + endK * 8, r: lerp(from.r || 0, 0, a) });
+  };
+  W('wCompte', C.compte, { x: 60, y: 30 }, { ph: 0 });
+
+  // cards slide out from behind the phone
+  const ca = eOut(prog(t, C.cartes - .05, .9));
+  const cb = eOut(prog(t, C.cartes + .25, .9));
+  const cardsVis = ca > 0 && endK < 1;
+  $('cardMetal').style.display = $('cardVirt').style.display = cardsVis ? 'block' : 'none';
+  set($('cardMetal'), { x: lerp(0, 290, ca), y: lerp(0, -135, ca) + Math.sin(t * .9) * 6 - endK * 40, r: lerp(0, 14, ca), o: clamp(ca * 3) * (1 - endK), b: endK * 8 });
+  set($('cardVirt'), { x: lerp(0, 300, cb), y: lerp(0, 105, cb) + Math.sin(t * .9 + 1) * 6 - endK * 40, r: lerp(0, -8, cb), o: clamp(cb * 3) * (1 - endK), b: endK * 8 });
+
+  // currencies
+  const curVis = t > C.paie - .1 && endK < 1;
+  $('wCur').style.display = curVis ? 'block' : 'none';
+  for (let i = 0; i < 4; i++) {
+    const a = eBack(clamp(prog(t, C.paie + i * .12, .55)));
+    const ao = eOut(prog(t, C.paie + i * .12, .35));
+    // currencies drift aside a bit when the investments widget arrives
+    const shove = eInOut(prog(t, C.invest - .1, .6));
+    set($('cur' + i), { x: lerp(-120, 0, a) + shove * 40, y: Math.sin(t * 1.6 + i) * 6 - shove * 330 + (i * 0), s: lerp(.6, 1, a) * lerp(1, .9, shove), o: ao * (1 - endK) * lerp(1, .0, shove), b: (1 - ao) * 8 });
+  }
+  W('wFx', C.paie + .35, { x: 60, y: 40 }, { ph: 1 });
+  // savings
+  W('wSave', C.epargne, { x: 60, y: 40 }, { ph: 2 });
+  $('saveBar').style.width = (62 * eOut(prog(t, C.epargne + .2, 1.2))) + '%';
+  // investments
+  W('wInv', C.invest, { x: -60, y: 40 }, { ph: 3 });
+  $('sclipr').setAttribute('width', 280 * eOut(prog(t, C.invest + .15, 1.2)));
+  // pro
+  W('wPro', C.outils, { x: -60, y: 30 }, { ph: 4 });
+
+  // older widgets recede slightly as new ones arrive (depth)
+  const rec = (id, after) => { const k = eInOut(prog(t, after, .5)); const el = $(id); el.style.opacity = parseFloat(el.style.opacity) * lerp(1, .55, k); };
+  rec('wCompte', C.paie + .35);
+  rec('wFx', C.epargne);
+
+  // ---- end card
+  const eL = eOut(prog(t, C.voEnd + 0.55, .9));
+  set($('eLogo'), { y: lerp(40, 0, eL), s: lerp(.92, 1, eL), o: eL, b: (1 - eL) * 16 });
+  set($('eTag'), inOut(t, C.voEnd + 0.85, null, .7, 0, 30));
+  for (let i = 0; i < 6; i++) set($('p' + i), inOut(t, C.voEnd + 1.1 + i * .07, null, .55, 0, 24));
+  set($('legal'), { o: eOut(prog(t, C.voEnd + 1.3, .6)) });
+  $('end').style.display = t > C.voEnd ? 'block' : 'none';
+};
+window.DURATION = END;
+render(0);
+</script>
+</body>
+</html>
