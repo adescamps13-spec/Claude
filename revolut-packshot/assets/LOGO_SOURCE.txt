@@ -1,0 +1,2 @@
+revolut_logo_official_*.svg : logotype Revolut officiel, vectoriel, source Wikimedia Commons (File:Revolut_logo.svg), recoloré en blanc/noir.
+revolut_logo_white.png / black.png : ancienne version (approximative) tirée de l'image fournie, remplacée depuis la v14.

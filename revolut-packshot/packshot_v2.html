@@ -91,7 +91,7 @@
   </div>
 
   <!-- end card -->
-  <img id="logo" class="abs" src="assets/revolut_logo_white.png" style="left:50%;top:268px;width:640px;margin-left:-320px">
+  <img id="logo" class="abs" src="assets/revolut_logo_official_white.svg" style="left:50%;top:268px;width:640px;height:141.24px;margin-left:-320px">
   <div id="tag" class="abs" style="left:0;right:0;top:470px;text-align:center;font-size:56px;font-weight:600;letter-spacing:-0.03em">L'app financière <span class="grad-text">tout-en-un.</span></div>
   <div id="cells">
     <div class="cell" id="c0"><div class="fill"></div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M19 10v8M9.5 10v8M14.5 10v8M3 20h18"/></svg></div><div class="lb">Compte courant</div><div class="lbk">Compte courant</div></div>
@@ -107,11 +107,12 @@
 // Cue times (s, relative to the start of the packshot). Overridable: render.js passes window.CUES.
 const C = Object.assign({
   start: 0,        // cut from Patrick to the app ("Pour votre argent" starts at -0.56)
-  alors: 1.85,     // "Alors choisissez Revolut" -> logo
-  app: 3.02,       // "l'app financière tout-en-un"
-  cells: [4.93, 5.68, 6.77, 7.53, 8.73], // compte courant, achat de devise, épargne, investissement, comptes pro
-  voEnd: 9.20,
-  hold: 1.6
+  alors: 1.80,     // "Alors choisissez Revolut" -> logo
+  app: 2.93,       // "l'app financière tout-en-un"
+  cells: [4.96, 5.48, 6.47, 7.04, 8.06], // compte courant, achat de devise, épargne, investissement, comptes pro
+  voEnd: 8.45,
+  outro: 0.35,     // after voEnd: everything but the logo fades, logo glides to centre
+  hold: 2.75       // total time after voEnd (outro + 0.7 s move + ~1.7 s black + Revolut)
 }, window.CUES || {});
 const END = C.voEnd + C.hold;
 
@@ -138,14 +139,16 @@ window.render = function (t) {
   $('amt').innerHTML = v[0].replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f') + `<small>,${v[1]} €</small>`;
 
   // ---- logo + tagline
+  // final card: black screen, just "Revolut" centred
+  const k = eInOut(prog(t, C.voEnd + C.outro, 0.7));
   const l = eOut(prog(t, C.alors + 0.15, 0.8));
-  set($('logo'), { y: lerp(36, 0, l), o: l, b: (1 - l) * 14, s: lerp(.96, 1, l) });
+  set($('logo'), { y: lerp(36, 0, l) + k * 201.4, o: l, b: (1 - l) * 14, s: lerp(.96, 1, l) });
   const g = eOut(prog(t, C.app - 0.05, 0.7));
-  set($('tag'), { y: lerp(30, 0, g), o: g, b: (1 - g) * 12 });
+  set($('tag'), { y: lerp(30, 0, g) - k * 20, o: g * (1 - k), b: (1 - g) * 12 + k * 10 });
 
   // ---- cells: appear dim together, then each lights up on its word
   const ci = eOut(prog(t, C.app + 0.25, 0.7));
-  set($('cells'), { y: lerp(40, 0, ci), o: ci, b: (1 - ci) * 10 });
+  set($('cells'), { y: lerp(40, 0, ci) + k * 30, o: ci * (1 - k), b: (1 - ci) * 10 + k * 10 });
   C.cells.forEach((ct, i) => {
     const el = $('c' + i);
     const on = eOut(prog(t, ct - 0.06, 0.25));                         // flash to white
@@ -164,7 +167,7 @@ window.render = function (t) {
     ic.querySelector('svg').style.stroke = settle > 0 || on < .5 ? '#fff' : '#fff';
   });
 
-  set($('legal'), { o: eOut(prog(t, C.voEnd, 0.6)) });
+  set($('legal'), { o: eOut(prog(t, C.app + 0.5, 0.6)) * (1 - k) });
 };
 window.DURATION = END;
 render(0);
