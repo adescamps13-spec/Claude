@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Maquette WC 3D</title>
+<meta name="claude:search" content="Maquette 3D interactive d'un WC de 2,37 m², construite d'après un plan coté : bâti-support, cuvette suspendue, lave-mains, placard. On tourne autour, on clique une surface et on lui donne un matériau (photo, format de carreau, joint, pose, brillance), puis on lance un rendu réaliste. Configurateur, visualiseur de matériaux, three.js.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181a);--ink:light-dark(#15171a,#f1f1ee);--mut:light-dark(#5c6066,#a6aab0);--line:light-dark(#d9dbde,#383b40);--champ:light-dark(#f3f4f5,#232529);--acc:light-dark(#1240e0,#8aa4ff);--suracc:light-dark(#fff,#0c1330)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Archivo,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr) 340px;overflow:hidden}
+#scene{position:relative;background:#cfd2d4;overflow:hidden}
+#scene canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none;cursor:grab}
+#attente{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;color:#15171a;font-size:17px}
+#vues{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#outils{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);cursor:pointer;flex:none}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true],button.fort{background:var(--acc);border-color:var(--acc);color:var(--suracc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#etat{background:var(--bg);padding:8px 12px;border-radius:6px;font-variant-numeric:tabular-nums}#etat:empty{display:none}
+aside{overflow-y:auto;padding:18px 18px 32px;border-left:1px solid var(--line)}
+h1{font-size:24px;line-height:1.1;margin:0 0 4px;font-weight:700}
+h2{font-size:17px;margin:26px 0 10px;font-weight:600}
+p{margin:0 0 12px;color:var(--mut);font-size:14px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:12px}
+label>select,label>input[type=number],label>input[type=color]{display:block;width:100%;min-height:44px;margin-top:4px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--champ);font-size:16px;font-weight:400}
+label>input[type=color]{padding:4px}
+input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:var(--acc)}
+.case{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}
+.case input{width:20px;height:20px;margin:0;accent-color:var(--acc);flex:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-items:end}
+#biblio{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+#biblio button{padding:0;aspect-ratio:1;min-height:0;border-radius:6px;background-size:cover;border:1px solid var(--line)}
+#biblio button[aria-pressed=true]{outline:3px solid var(--acc);outline-offset:1px}
+#depot{display:grid;place-items:center;text-align:center;min-height:72px;padding:12px;border:1.5px dashed var(--mut);border-radius:6px;cursor:pointer;margin-bottom:14px}
+#depot.sur,#depot:focus-within{border-color:var(--acc);color:var(--acc)}
+#depot input{position:absolute;opacity:0;width:1px;height:1px}
+.rang{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:640px){body{grid-template-columns:minmax(0,1fr);grid-template-rows:56% minmax(0,1fr)}aside{border-left:0;border-top:1px solid var(--line);padding:16px}}
+</style>
+</head>
+<body>
+<main id="scene"><div id="attente">Chargement de la maquette…</div><nav id="vues" aria-label="Points de vue"></nav>
+<div id="outils"><button id="fidele" class="fort" aria-pressed="false">Rendu réaliste</button><button id="photo" hidden>Enregistrer l'image</button><span id="etat" role="status"></span></div></main>
+<aside>
+<h1>Maquette WC</h1>
+<p>2,37 m², hauteur 2,68 m. Touchez une surface de la maquette pour la choisir, puis donnez-lui un matériau.</p>
+<label>Surface<select id="zone"></select></label>
+<label class="case" id="ligneComme"><input type="checkbox" id="comme">Même finition que « Tous les murs »</label>
+<div id="editeur">
+<div id="biblio" role="group" aria-label="Matériaux"></div>
+<label id="depot"><span>Ajouter la photo d'un matériau<br>(JPG, PNG ou WebP)</span><input type="file" id="fichier" accept="image/jpeg,image/png,image/webp"></label>
+<label>Pose<select id="pose"><option value="continu">Continue, sans joint</option><option value="droit">Carreaux, pose droite</option><option value="decale">Carreaux, décalée de moitié</option><option value="tiers">Carreaux, décalée d'un tiers</option><option value="baton">Bâton rompu</option></select></label>
+<div class="duo carreau"><label>Largeur (cm)<input type="number" id="tw" min="1" max="300" step="0.1"></label><label>Hauteur (cm)<input type="number" id="th" min="1" max="300" step="0.1"></label><label>Joint (mm)<input type="number" id="joint" min="0" max="20" step="0.5"></label><label>Couleur du joint<input type="color" id="jc"></label></div>
+<label id="ligneIw">Largeur réelle couverte par la photo (cm)<input type="number" id="iw" min="0" max="1000" step="1"></label>
+<label id="ligneCouleur">Couleur<input type="color" id="couleur"></label>
+<label>Brillant à mat<input type="range" id="ru" min="0" max="1" step="0.01"></label>
+<label class="carreau">Nuance entre carreaux<input type="range" id="va" min="0" max="0.4" step="0.01"></label>
+<div class="duo"><label>Rotation (°)<input type="number" id="rot" min="-180" max="180" step="15"></label><span></span><label>Décalage horizontal (cm)<input type="number" id="dx" step="1"></label><label>Décalage vertical (cm)<input type="number" id="dy" step="1"></label></div>
+<label class="case"><input type="checkbox" id="metal">Métal</label>
+</div>
+<h2>Aménagement</h2>
+<label>Hauteur du coffrage : <span id="hhBati"></span><input type="range" id="hBati" min="110" max="132" step="1"></label>
+<label>Soubassement mural : <span id="hSoub"></span><input type="range" id="soubassement" min="0" max="150" step="5"></label>
+<label class="case"><input type="checkbox" id="plinthe">Plinthes</label>
+<label class="case"><input type="checkbox" id="porteOuverte">Porte ouverte</label>
+<label class="case"><input type="checkbox" id="miroir">Miroir au-dessus du lave-mains</label>
+<h2>Lumière</h2>
+<label>Température : <span id="hTemp"></span><input type="range" id="temp" min="2700" max="6000" step="100"></label>
+<label>Exposition<input type="range" id="expo" min="0.4" max="2" step="0.05"></label>
+<label class="case"><input type="checkbox" id="jour">Jour par la fenêtre</label>
+<h2>Sauvegarde</h2>
+<p>Vos réglages restent dans ce navigateur.</p>
+<div class="rang"><button id="annuler">Annuler</button><button id="copier">Copier les réglages</button><button id="zero">Tout réinitialiser</button></div>
+</aside>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.min.js",
+"three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+"three-mesh-bvh":"https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.9.1/build/index.module.js",
+"three-gpu-pathtracer":"https://cdn.jsdelivr.net/npm/three-gpu-pathtracer@0.0.23/build/index.module.js"}}</script>
+<script type="module">
+import('./app.js').catch(e => { document.getElementById('attente').textContent = "La maquette n'a pas pu se charger : " + e.message; });
+</script>
+</body>
+</html>
