@@ -201,7 +201,8 @@ const cle = (s) => JSON.stringify(Object.entries(s).filter(([k]) => k !== 'nom' 
 export function materiau(spec) {
   const k = cle(spec); if (cache.has(k)) return cache.get(k);
   let m;
-  if (spec.k === 'peinture' || !GEN[spec.k]) {
+  if (spec.k === 'verre') m = new THREE.MeshStandardMaterial({ color: spec.c || '#ffffff', roughness: 0.06, transparent: true, opacity: spec.o ?? 0.45, depthWrite: false, side: THREE.DoubleSide });
+  else if (spec.k === 'peinture' || !GEN[spec.k]) {
     m = new THREE.MeshStandardMaterial({ color: spec.c || '#ffffff', roughness: FINI[spec.f || 'mat'] });
     if (spec.k === 'photo' && /^(data:image\/|(\.\/)?textures\/[\w.-]+$|\/_blob\/)/.test(spec.url || '')) {
       m.color.set('#ffffff'); m.roughness = FINI[spec.f || 'satin'];
@@ -218,7 +219,7 @@ export function materiau(spec) {
 export function vignette(spec, taille = 72) {
   const k = cle(spec) + taille; if (images.has(k)) return images.get(k);
   let url;
-  if (spec.k === 'peinture') url = null; else if (spec.k === 'photo') url = spec.url;
+  if (spec.k === 'peinture' || spec.k === 'verre') url = null; else if (spec.k === 'photo') url = spec.url;
   else {
     const cm = { bois: 60, pierre: 110, beton: 120, terrazzo: 22, metal: 30 }[spec.k] || (spec.k === 'parquet' ? 70 : Math.min(70, Math.max(18, (spec.w || 10) * 4)));
     const g = GEN[spec.k](spec, Math.min(5, (taille * 1.6) / cm + 0.6)), c = document.createElement('canvas'); c.width = c.height = taille;

@@ -20,7 +20,7 @@ let muet = 0, downloads = null, ouverts = new Set();
 // ---------------- matières : nommer, afficher ----------------
 const SANS_NOM = (s) => { const { nom, id, ref, url, prix, ox, oz, ...r } = s; if (s.k === 'photo') r.url = url; return JSON.stringify(Object.entries(r).sort()); };
 const CONNUS = new Map(); for (const g of NUANCIER) for (const s of g.items) if (!CONNUS.has(SANS_NOM(s))) CONNUS.set(SANS_NOM(s), s.nom);
-const NOM_K = { peinture: 'Peinture', bois: 'Bois', parquet: 'Parquet', pierre: 'Pierre', terrazzo: 'Terrazzo', metal: 'Métal', beton: 'Béton ciré', photo: 'Photo', carreau: 'Carreau' };
+const NOM_K = { peinture: 'Peinture', bois: 'Bois', parquet: 'Parquet', pierre: 'Pierre', terrazzo: 'Terrazzo', metal: 'Métal', beton: 'Béton ciré', photo: 'Photo', verre: 'Verre', carreau: 'Carreau' };
 const teintes = (id) => NUANCIER.find((g) => g.id === id).items.map((s) => [s.nom.toLowerCase(), rvb(s.c)]), TEINTES = teintes('peinture'), BOIS = teintes('bois');
 function rvb(h) { const n = parseInt(String(h).slice(1), 16) || 0; return [n >> 16, (n >> 8) & 255, n & 255]; }
 function teinte(h, T = TEINTES) { const a = rvb(h); let m = 1e9, r = ''; for (const [n, b] of T) { const d = 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2; if (d < m) { m = d; r = n; } } return r; }
@@ -28,7 +28,7 @@ function nomMat(s) { const n = s.nom || CONNUS.get(SANS_NOM(s)); if (n) return n
 const nomPrecis = (s) => nomMat(s) + (s.ref ? ', réf. ' + s.ref : '') + (/^#/.test(s.c || '') ? ` (${s.c}${s.c2 && s.k === 'carreau' && s.pose !== 'droit' ? ' et ' + s.c2 : ''})` : '');
 const past = (s, extra = '') => `<i class="past" ${extra} data-spec="${esc(JSON.stringify(s))}"></i>`;
 const file = []; let actif = false; // les vignettes se dessinent une par une pour ne pas bloquer l'écran
-function peindre(racine) { for (const e of racine.querySelectorAll('[data-spec]')) { const s = JSON.parse(e.dataset.spec); e.removeAttribute('data-spec'); if (s.k === 'peinture') e.style.backgroundColor = s.c; else { e.style.backgroundColor = s.c || '#ddd'; file.push([e, s]); } } if (!actif && file.length) { actif = true; setTimeout(suite, 0); } }
+function peindre(racine) { for (const e of racine.querySelectorAll('[data-spec]')) { const s = JSON.parse(e.dataset.spec); e.removeAttribute('data-spec'); if (s.k === 'peinture' || s.k === 'verre') e.style.backgroundColor = s.c; else { if (s.k === 'photo') e.style.backgroundSize = Math.max(100, (s.w || 60) * 4) + '%'; e.style.backgroundColor = s.c || '#ddd'; file.push([e, s]); } } if (!actif && file.length) { actif = true; setTimeout(suite, 0); } }
 function suite() { const t = performance.now(); while (file.length && performance.now() - t < 12) { const [e, s] = file.shift(); if (!e.isConnected) continue; try { const u = vignette(s); if (u && !/["\\)]/.test(u)) e.style.backgroundImage = `url("${u}")`; } catch { /* aperçu absent */ } } if (file.length) setTimeout(suite, 0); else actif = false; }
 
 const nomCle = (c) => { if (NOM_GROUPE[c]) return NOM_GROUPE[c]; const [t, p, i] = c.split('.'); if (t === 'mur') return i === undefined ? 'Tous les murs' : NOMS_MURS[p]?.[i] || 'Mur'; return { sol: 'Sol', plafond: 'Plafond' }[t] || c; };

@@ -4,6 +4,8 @@ export const CHANTIER = [
     ['mur-cuisine', 'Cloison cuisine / entrée', "Le projet l'ouvre entièrement. Faire confirmer qu'elle n'est pas porteuse, et vérifier si le règlement de copropriété demande une autorisation."],
     ['passage', 'Passage de 75 cm au bout du bar', "Entre le bar et la ligne de cuisson. C'est étroit à deux. Raccourcir le bar de 10 cm donnerait 85 cm."],
     ['porte-ch1', 'Porte de la chambre 1 contre le bar', 'Ouverte à 90°, elle arrive à 9 cm du carrelage du bar. Prévoir un butoir, ou inverser le sens.'],
+    ['chaudiere', 'Chaudière déposée', "Qu'est-ce qui la remplace pour l'eau chaude et pour les radiateurs ? Prévoir la place, le raccordement, la dépose du gaz par un professionnel et le rebouchage du conduit."],
+    ['hauteur-vasque', 'Hauteur du plan vasque', "Avec une vasque à poser de 11 cm sur un plan à 90, le bord arrive à 101 cm. Baisser le plan vers 78 cm, ou faire deux niveaux si le lave-linge reste dessous."],
     ['fenetre-evier', 'Fenêtre et robinet de cuisine', "La fenêtre s'ouvre au-dessus du plan. Vérifier que le vantail passe devant le robinet et l'égouttoir."],
     ['gaz', 'Gaz ou induction', "Cela change la ligne électrique (32 A), la ventilation et l'attestation du chauffagiste."],
     ['hotte', 'Hotte : extraction ou recyclage', "Dans un immeuble ancien, le raccordement à un conduit commun est souvent interdit. À demander au syndic."],
@@ -29,6 +31,7 @@ export const CHANTIER = [
     ['chaude', "Production d'eau chaude", "Où est-elle, et suffit-elle pour une douche et une baignoire ?"],
   ]],
   ['Finitions', [
+    ['travertin', 'Mosaïque en travertin', 'Pierre poreuse : hydrofuge avant et après les joints, colle blanche, pas de produit acide ni anticalcaire.'],
     ['seuils', 'Jonctions de sols', 'Parquet et carrelage de la cuisine au même niveau, barre de seuil ou joint ? Idem salle de bain et toilettes.'],
     ['calepinage', 'Calepinage du carrelage', 'Où commencent les carreaux entiers, où tombent les coupes, comment finissent les angles du bar.'],
     ['joints', 'Couleur des joints', "Elle change autant le rendu que le carreau. Demander un échantillon posé."],

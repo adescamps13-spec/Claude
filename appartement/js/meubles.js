@@ -66,6 +66,14 @@ function facades(b, slot, x, y, z, w, h, cols, rangs, o = {}) {
 const robinet = (b, x, y, z, h = 32, a = 18, s = 'robinet') => b.cyl(s, x, y, z, 2.4, 2).cyl(s, x, y, z, 1.4, 8)
   .tube(s, [[x, y + 5, z], [x, y + h * 0.75, z], [x, y + h, z + a * 0.3], [x, y + h, z + a * 0.7], [x, y + h * 0.72, z + a]], 1.1, 30).cyl(s, x + 2, y + 5, z, 0.8, 7, { rot: [0, 0, -Math.PI / 2 + 0.3], seg: 10 });
 
+// vasque ronde en verre cannelé : paroi festonnée, fond épais à rayons
+function cannelee(b, D, H, o) {
+  const R = D / 2, n = o.n || 84, N = n * 6, fond = o.fond || 2.4, pts = Array.from({ length: N }, (_, i) => { const a = (i / N) * 2 * Math.PI, r = R - 0.55 * (1 - Math.abs(Math.sin((a * n) / 2))); return [Math.cos(a) * r, R + Math.sin(a) * r]; });
+  const rond = (r) => { const p = new THREE.Path(); p.absarc(0, R, r, 0, 2 * Math.PI, true); return p; }; b.plaque('cuve', 0.1, H - 0.1, pts, [rond(R - 1.3)]).plaque('culot', 0, fond, pts.map(([x, z]) => [x * 0.985, R + (z - R) * 0.985]));
+  const v = [], nu = []; for (let i = 0; i < n * 2; i++) { const p = (k, r) => { const a = (k / (n * 2)) * 2 * Math.PI; return [Math.cos(a) * r, fond + (k % 2 ? 0.28 : 0.03), R + Math.sin(a) * r]; }; for (const q of [p(i, 2.6), p(i + 1, R - 1.3), p(i, R - 1.3), p(i, 2.6), p(i + 1, 2.6), p(i + 1, R - 1.3)]) { v.push(...q); nu.push(q[0] * 0.01, q[2] * 0.01); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(nu, 2)); g.computeVertexNormals(); b.add('culot', g);
+  b.cyl('robinet', 0, fond, R, 3, 0.7, { r2: 2.6 }); for (const z of [-1, 0, 1]) b.box('noir', 0, fond + 0.7, R + z - 0.15, 3.2, 0.03, 0.3); robinet(b, 0, 0, -5, o.rh || 30, o.rp || 17);
+}
 export const TYPES = {
   // --- cuisine ---
   bas: { nom: 'Meuble bas', fam: 'Cuisine', d: [60, 58, 86], s: ['facade', 'caisson', 'poignee'], f(b, L, P, H, o) {
@@ -117,7 +125,7 @@ export const TYPES = {
     b.box('cuve', 0, 0, 0, L, 1, P).box('cuve', -L / 2 + 0.5, 0, 0, 1, H - 0.4, P).box('cuve', L / 2 - 0.5, 0, 0, 1, H - 0.4, P).box('cuve', 0, 0, 0, L, H - 0.4, 1).box('cuve', 0, 0, P - 1, L, H - 0.4, 1).cyl('robinet', 0, 1, P / 2, 3, 0.4);
     robinet(b, o.rx || 0, H, -5, o.rh || 32, 20);
   } },
-  vasque: { nom: 'Vasque à poser', fam: 'Salle de bain', d: [42, 38, 13], s: ['cuve', 'robinet'], pose: 1, f(b, L, P, H) { b.plaque('cuve', 1, H - 1, arrondi(0, 0, L, P, Math.min(L, P) / 3), [arrondi(0, 1.6, L - 3.2, P - 3.2, Math.min(L, P) / 3 - 1.6)]); b.plaque('cuve', 0, 2, arrondi(0, 0, L, P, Math.min(L, P) / 3)); b.cyl('robinet', 0, 2, P / 2, 2.4, 0.5); robinet(b, 0, 0, -4, 26, 15); } },
+  vasque: { nom: 'Vasque à poser', fam: 'Salle de bain', d: [42, 38, 13], s: ['cuve', 'robinet'], pose: 1, f(b, L, P, H, o) { if (o.v === 'cannelee') return cannelee(b, L, H, o);  b.plaque('cuve', 1, H - 1, arrondi(0, 0, L, P, Math.min(L, P) / 3), [arrondi(0, 1.6, L - 3.2, P - 3.2, Math.min(L, P) / 3 - 1.6)]); b.plaque('cuve', 0, 2, arrondi(0, 0, L, P, Math.min(L, P) / 3)); b.cyl('robinet', 0, 2, P / 2, 2.4, 0.5); robinet(b, 0, 0, -4, 26, 15); } },
   suspension: { nom: 'Suspension', fam: 'Luminaire', d: [50, 50, 90], s: ['corps'], libre: 1, f(b, L, P, H, o) {
     const r = L / 2, z = P / 2, h = Math.min(H, r * 1.08);
     if (o.v === 'boule') { b.sph('lampe', 0, r, z, r).cyl('corps', 0, 2 * r - 1, z, 3, 5); }
@@ -219,6 +227,7 @@ export const TYPES = {
 
 // Matières par défaut des slots, hors slots partagés de la cuisine / sdb
 export const MAT_SLOT = {
+  culot: { k: 'peinture', c: '#2e2623', f: 'brillant' },
   noir: { k: 'peinture', c: '#1b1a19', f: 'satin' }, fonte: { k: 'peinture', c: '#262524', f: 'satin' }, gris: { k: 'peinture', c: '#8f8f8c', f: 'satin' }, vitre: { k: 'peinture', c: '#121416', f: 'brillant' },
   blanc: { k: 'peinture', c: '#f4f2ec', f: 'satin' }, ecru: { k: 'peinture', c: '#efe4cf' }, inox: { k: 'metal', c: '#cfccc6' }, caisson: { k: 'peinture', c: '#e9e4da' }, facade: { k: 'bois', c: '#8a5a35' },
   corps: { k: 'peinture', c: '#d9d4ca', f: 'satin' }, poignee: { k: 'metal', c: '#c9a45c' }, plan: { k: 'metal', c: '#cfccc6' }, cuve: { k: 'peinture', c: '#f6f5f1', f: 'brillant' }, robinet: { k: 'metal', c: '#d4d2ce', poli: 1 },
