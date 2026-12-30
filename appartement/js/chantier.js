@@ -1,0 +1,47 @@
+// Aide-mémoire du chantier. Les ids sont stables : ils servent à retrouver ce qui est coché.
+export const CHANTIER = [
+  ['À trancher avant de signer le devis', [
+    ['mur-cuisine', 'Cloison cuisine / entrée', "Le projet l'ouvre entièrement. Faire confirmer qu'elle n'est pas porteuse, et vérifier si le règlement de copropriété demande une autorisation."],
+    ['passage', 'Passage de 75 cm au bout du bar', "Entre le bar et la ligne de cuisson. C'est étroit à deux. Raccourcir le bar de 10 cm donnerait 85 cm."],
+    ['porte-ch1', 'Porte de la chambre 1 contre le bar', 'Ouverte à 90°, elle arrive à 9 cm du carrelage du bar. Prévoir un butoir, ou inverser le sens.'],
+    ['fenetre-evier', 'Fenêtre et robinet de cuisine', "La fenêtre s'ouvre au-dessus du plan. Vérifier que le vantail passe devant le robinet et l'égouttoir."],
+    ['gaz', 'Gaz ou induction', "Cela change la ligne électrique (32 A), la ventilation et l'attestation du chauffagiste."],
+    ['hotte', 'Hotte : extraction ou recyclage', "Dans un immeuble ancien, le raccordement à un conduit commun est souvent interdit. À demander au syndic."],
+    ['plomb', 'Plomb et amiante', 'Immeuble ancien : relire les diagnostics de la vente avant de poncer, percer ou déposer les anciens sols.'],
+  ]],
+  ['Électricité', [
+    ['tableau', 'Tableau électrique', 'Remis aux normes ou simplement complété ? Différentiels 30 mA, place restante, futur emplacement.'],
+    ['circuits', 'Circuits dédiés', 'Cuisson en 32 A, puis lave-vaisselle, lave-linge, four et si possible le frigo en 20 A.'],
+    ['prises-plan', 'Prises du plan de travail', 'Au moins quatre au-dessus du plan, loin de l’évier et de la cuisson. Décider aussi des prises USB-C.'],
+    ['prise-bar', 'Prise au bar', 'Ordinateur, mixeur. À placer avant la pose du carrelage.'],
+    ['prises-sdb', 'Prises de la salle de bain', "À plus de 60 cm du bord de la baignoire et de la douche. Celle du miroir est bien placée au bout côté porte."],
+    ['va-et-vient', 'Interrupteurs', 'Va-et-vient dans l’entrée et les chambres, commande séparée des spots, de la suspension et des appliques.'],
+    ['chambres', 'Chevets et bureau', "Fixer la place des lits avant de saigner les murs. C'est moins cher maintenant que dans deux ans."],
+    ['reseau', 'Internet et TV', 'Arrivée de la fibre, place de la box, prise réseau au bureau et derrière la télé.'],
+  ]],
+  ['Plomberie et eau', [
+    ['douchette', 'Douchette des toilettes', "Arrivée d'eau avec robinet d'arrêt, eau froide ou mitigée, clapet anti-retour. À prévoir avant de fermer le coffrage."],
+    ['bati', 'Bâti-support', 'Trappe ou plaque démontable pour réparer. La colonne technique reste accessible.'],
+    ['podium', 'Podium de douche de 15 cm', 'Pente vers le caniveau, siphon accessible, marche à signaler. Vérifier la hauteur restante sous plafond : 243 cm.'],
+    ['etancheite', 'Étanchéité sous carrelage', 'Natte ou résine sur le sol et les murs de la zone humide. À écrire noir sur blanc dans le devis.'],
+    ['baignoire', 'Baignoire de 112 cm', "Format rare. Trouver la référence avant de figer le muret et l'arrivée d'eau."],
+    ['ll', 'Lave-linge caché', 'Niche de 60 cm : prendre une machine de 60 maximum, laisser 2 cm autour, aérer si elle sèche aussi.'],
+    ['chaude', "Production d'eau chaude", "Où est-elle, et suffit-elle pour une douche et une baignoire ?"],
+  ]],
+  ['Finitions', [
+    ['seuils', 'Jonctions de sols', 'Parquet et carrelage de la cuisine au même niveau, barre de seuil ou joint ? Idem salle de bain et toilettes.'],
+    ['calepinage', 'Calepinage du carrelage', 'Où commencent les carreaux entiers, où tombent les coupes, comment finissent les angles du bar.'],
+    ['joints', 'Couleur des joints', "Elle change autant le rendu que le carreau. Demander un échantillon posé."],
+    ['peinture', 'Peintures', "Préparation comprise ? Nombre de couches, finition par pièce, plafonds, portes, plinthes, radiateurs."],
+    ['parquet', 'Parquet', 'Poncé et vitrifié ou seulement protégé ? À faire après la peinture.'],
+    ['niche', 'Niche au-dessus de l’évier', 'Elle creuse le mur de la chambre 1. Vérifier l’épaisseur du doublage : 15 cm sur le plan.'],
+    ['vmc', 'Ventilation', "Extraction dans la salle de bain et les toilettes, entrées d'air aux fenêtres."],
+  ]],
+  ['À vérifier dans le devis', [
+    ['quantites', 'Quantités', 'Comparer ses mètres carrés à ceux du récapitulatif ci-dessus, chutes comprises.'],
+    ['fourniture', 'Fourniture et pose séparées', 'Qui achète carrelage, robinets, sanitaires ? Avec quelle référence et quelle marge ?'],
+    ['depose', 'Dépose et gravats', 'Ancienne cuisine, carrelages, douche, évacuation, protection des parties communes.'],
+    ['assurance', 'Assurances', 'Attestation décennale à jour, pour les bons métiers. Demander aussi la dommages-ouvrage si le projet touche la structure.'],
+    ['planning', 'Planning et paiements', 'Dates, pénalités, acompte raisonnable, solde après levée des réserves.'],
+  ]],
+];
