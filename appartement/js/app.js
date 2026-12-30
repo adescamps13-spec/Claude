@@ -18,13 +18,13 @@ const U = { onglet: 'matieres', cle: null, id: null, slot: null, mur: false, cat
 let muet = 0, downloads = null, ouverts = new Set();
 
 // ---------------- matières : nommer, afficher ----------------
-const SANS_NOM = (s) => { const { nom, id, ref, url2, ...r } = s; return JSON.stringify(Object.entries(r).sort()); };
+const SANS_NOM = (s) => { const { nom, id, ref, url, prix, ox, oz, ...r } = s; if (s.k === 'photo') r.url = url; return JSON.stringify(Object.entries(r).sort()); };
 const CONNUS = new Map(); for (const g of NUANCIER) for (const s of g.items) if (!CONNUS.has(SANS_NOM(s))) CONNUS.set(SANS_NOM(s), s.nom);
 const NOM_K = { peinture: 'Peinture', bois: 'Bois', parquet: 'Parquet', pierre: 'Pierre', terrazzo: 'Terrazzo', metal: 'Métal', beton: 'Béton ciré', photo: 'Photo', carreau: 'Carreau' };
 const teintes = (id) => NUANCIER.find((g) => g.id === id).items.map((s) => [s.nom.toLowerCase(), rvb(s.c)]), TEINTES = teintes('peinture'), BOIS = teintes('bois');
 function rvb(h) { const n = parseInt(String(h).slice(1), 16) || 0; return [n >> 16, (n >> 8) & 255, n & 255]; }
 function teinte(h, T = TEINTES) { const a = rvb(h); let m = 1e9, r = ''; for (const [n, b] of T) { const d = 2 * (a[0] - b[0]) ** 2 + 4 * (a[1] - b[1]) ** 2 + 3 * (a[2] - b[2]) ** 2; if (d < m) { m = d; r = n; } } return r; }
-function nomMat(s) { const n = s.nom || CONNUS.get(SANS_NOM(s)); if (n) return n; const st = { zellige: 'Zellige', gres: 'Grès', email: 'Faïence' }[s.style]; return (s.k === 'carreau' ? `${st || 'Carreau'} ${num(s.w || 10)}×${num(s.h || s.w || 10)}` : NOM_K[s.k] || 'Matière') + (s.k === 'metal' ? (s.poli ? ' chromé' : ' brossé') : s.k === 'photo' || !s.c ? '' : ', ' + (s.k === 'carreau' && s.pose === 'damier' ? 'damier ' : '') + teinte(s.c, s.k === 'bois' || s.k === 'parquet' ? BOIS : TEINTES)); }
+function nomMat(s) { const n = s.nom || CONNUS.get(SANS_NOM(s)); if (n) return n; const st = { zellige: 'Zellige', gres: 'Grès', pierre: 'Grès effet pierre', email: 'Faïence' }[s.style]; return (s.k === 'carreau' ? `${st || 'Carreau'} ${num(s.w || 10)}×${num(s.h || s.w || 10)}` : NOM_K[s.k] || 'Matière') + (s.k === 'metal' ? (s.poli ? ' chromé' : ' brossé') : s.k === 'photo' || !s.c ? '' : ', ' + (s.k === 'carreau' && s.pose === 'damier' ? 'damier ' : '') + teinte(s.c, s.k === 'bois' || s.k === 'parquet' ? BOIS : TEINTES)); }
 const nomPrecis = (s) => nomMat(s) + (s.ref ? ', réf. ' + s.ref : '') + (/^#/.test(s.c || '') ? ` (${s.c}${s.c2 && s.k === 'carreau' && s.pose !== 'droit' ? ' et ' + s.c2 : ''})` : '');
 const past = (s, extra = '') => `<i class="past" ${extra} data-spec="${esc(JSON.stringify(s))}"></i>`;
 const file = []; let actif = false; // les vignettes se dessinent une par une pour ne pas bloquer l'écran
@@ -86,7 +86,7 @@ function vAjuster(s) {
   const c = (k, n, d) => `<label>${n}<input type="color" id="aj-${k}" data-aj="${k}" value="${esc(/^#[0-9a-f]{6}$/i.test(s[k]) ? s[k] : d)}"></label>`, sel = (k, n, l, v) => `<label>${n}<select id="aj-${k}" data-aj="${k}">${opt(l, v)}</select></label>`, r = []; const f = `${s.w || 10}x${s.h || s.w || 10}`;
   if (s.k !== 'photo') r.push(c('c', 'Couleur', '#dddddd'));
   if (['damier', 'rayures', 'hexa'].includes(s.pose) || s.k === 'pierre') r.push(c('c2', '2e couleur', '#ffffff'));
-  if (s.k === 'carreau') r.push(c('g', 'Joint', '#cfc8ba'), sel('format', 'Format (cm)', [...new Set([f, ...FORMATS])].map((x) => [x, x.replace('x', ' × ').replaceAll('.', ',')]), f), sel('pose', 'Pose', [['droit', 'Droite'], ['quinconce', 'Quinconce'], ['damier', 'Damier'], ['rayures', 'Rayures'], ['batons', 'Bâtons'], ['hexa', 'Hexagones']], s.pose), sel('style', 'Matière', [['zellige', 'Zellige'], ['gres', 'Grès'], ['email', 'Faïence']], s.style));
+  if (s.k === 'carreau') r.push(c('g', 'Joint', '#cfc8ba'), sel('format', 'Format (cm)', [...new Set([f, ...FORMATS])].map((x) => [x, x.replace('x', ' × ').replaceAll('.', ',')]), f), sel('pose', 'Pose', [['droit', 'Droite'], ['quinconce', 'Quinconce'], ['damier', 'Damier'], ['rayures', 'Rayures'], ['batons', 'Bâtons'], ['hexa', 'Hexagones']], s.pose), sel('style', 'Matière', [['zellige', 'Zellige'], ['gres', 'Grès'], ['pierre', 'Effet pierre'], ['email', 'Faïence']], s.style));
   if (s.k === 'parquet') r.push(sel('pose', 'Pose', [['anglaise', 'Droite'], ['hongrie', 'Hongrie'], ['batons', 'Bâtons']], s.pose), sel('w', 'Largeur lame', [6, 7, 8, 9, 12, 14, 18, 22].map((x) => [x, x + ' cm']), s.w));
   if (s.k === 'photo') r.push(`<label>Largeur (cm)<input inputmode="decimal" id="aj-w" data-aj="w" value="${esc(s.w)}"></label><label>Hauteur (cm)<input inputmode="decimal" id="aj-h" data-aj="h" value="${esc(s.h)}"></label>`);
   if (['peinture', 'carreau', 'photo'].includes(s.k)) r.push(sel('f', 'Finition', [['mat', 'Mat'], ['satin', 'Satiné'], ['brillant', 'Brillant']], s.f || (s.style === 'zellige' ? 'brillant' : 'mat')));

@@ -20,7 +20,7 @@ Relever les dimensions exactes sur la fiche du fabricant, puis `db_write` sur l'
   Forme sur mesure : `t:'mesure'`, `o.parts:[{s:'box|cyl|sph|tube|tour|plaque', m:'corps', p:[x,y,z], l,h,d,r,rot}]`, origine au milieu du dos, au sol.
 - `materiaux/{id}` : une matière plus `nom`, `ref`.
   - `{k:'peinture', c:'#rrggbb', f:'mat|satin|brillant'}`
-  - `{k:'carreau', style:'zellige|gres|email', c, c2?, g (joint), w, h, pose:'droit|quinconce|damier|rayures|hexa|batons', f, r}`
+  - `{k:'carreau', style:'zellige|gres|pierre|email', c, c2?, g (joint), w, h, pose:'droit|quinconce|damier|rayures|hexa|batons', f, r, v}`. `v` = nuance entre carreaux (0,05 presque uni). `ox, oz` = départ du calepinage en cm. `pierre` : `c2` = teinte des nuages
   - `{k:'parquet', pose:'anglaise|hongrie|batons', c, w, r}`, `{k:'bois', c}`, `{k:'pierre', style:'marbre|travertin|quartz', c, c2}`, `{k:'terrazzo', c, eclats}`, `{k:'metal', c, poli}`, `{k:'beton', c}`
   - `{k:'photo', url:'/_blob/<id>', w, h}` après `upload_asset` ; `w, h` = surface réelle couverte par la photo
 - `projet/actuel` : projet en cours, `{etat: JSON en texte, rev, le}`. `etat` = `{amb, mat:{clé: matière}, opts, items:{id: meuble}}`. Pour poser directement un choix : lire, modifier `etat`, mettre un `rev` nouveau et `le` = maintenant en ms.

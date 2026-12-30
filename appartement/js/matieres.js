@@ -12,7 +12,7 @@ export function eclairer(mat) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vBake; uniform vec3 uCiel, uLampe; uniform float uAmb;')
       .replace('#include <aomap_fragment>', `
         vec3 lum = uAmb * vBake.x + uCiel * vBake.y + uLampe * vBake.z;
-        reflectedLight.indirectDiffuse = BRDF_Lambert( material.diffuseColor ) * lum * 3.14159;
+        reflectedLight.indirectDiffuse = BRDF_Lambert( material.diffuseColor ) * lum * 3.14159 + lum * .03 * ( 1. - metalnessFactor ); // rend ce que le mappage retire aux teintes sombres
         reflectedLight.indirectSpecular *= clamp( .22 + dot( lum, vec3( .33 ) ) * 1.05, .1, 1.7 ) * mix( .5, 1., metalnessFactor );`);
   };
   return mat;
@@ -120,13 +120,19 @@ const GEN = {
   carreau(s, ppc) {
     const cal = (s.pose === 'hexa' ? CALE.hexa : s.pose === 'batons' ? CALE.batons : CALE.droit)({ ...s, n: Math.max(2, Math.round((s.h || s.w) / s.w)) });
     const c = rgb(s.c), c2 = rgb(s.c2 || s.c), g = rgb(s.g || '#d8d2c6'), J = (s.j ?? 0.3) / 2;
-    const z = s.style === 'zellige', clair = Math.max(c[0], c[1], c[2]) > 0.55 * (c[0] > 1 ? 255 : 1) && Math.min(c[0], c[1], c[2]) > 0.4 * (c[0] > 1 ? 255 : 1), vari = z ? (clair ? 0.1 : 0.2) : s.style === 'gres' ? 0.05 : 0.03, rug = FINI[s.f || (z ? 'brillant' : 'satin')];
+    const z = s.style === 'zellige', clair = Math.max(c[0], c[1], c[2]) > 0.55 * (c[0] > 1 ? 255 : 1) && Math.min(c[0], c[1], c[2]) > 0.4 * (c[0] > 1 ? 255 : 1), vari = s.v ?? (z ? (clair ? 0.1 : 0.2) : s.style === 'gres' ? 0.05 : 0.03), nuage = (clair ? 0.12 : 0.22) * (s.v != null ? s.v / 0.1 : 1), rug = FINI[s.f || (z ? 'brillant' : 'satin')];
     return peindre(cal.W, cal.H, (x, y, o) => {
       cal.f(x, y); const h = h1(C.a, C.b, 1), t = C.alt ? c2 : c;
       if (C.d < J) { o[0] = g[0]; o[1] = g[1]; o[2] = g[2]; o[5] = 0.95; return; }
+      if (s.style === 'pierre') { // grès effet pierre : nuages, grain, fines veines claires, un dessin par carreau
+        const L = 1.7 * Math.max(s.w, s.h), u = C.u / L + h * 7, v = C.v / L + h1(C.a, C.b, 4) * 5, a = fb(u, v), b2 = fb(u * 5, v * 5), gr = h1(x * 91.7, y * 57.3) - 0.5, q = fb(u * 1.3 + 0.25 * a, v * 1.3 + 0.2 * b2);
+        const nu = Math.min(1, Math.max(0, (a - 0.35) * 0.9 + (b2 - 0.5) * 0.55 + gr * 0.3)), ve = Math.max(0, 1 - Math.abs(q - 0.5) * 95) * Math.max(0, fb(u * 2.1 + 0.4, v * 2.1) - 0.42) * 1.5, l = 1 + (h - 0.5) * 0.05;
+        for (let i = 0; i < 3; i++) { const t0 = (c[i] + (c2[i] - c[i]) * nu) * l; o[i] = t0 + (250 - t0) * Math.min(0.6, ve); }
+        o[3] = gr * 0.05; o[4] = (b2 - 0.5) * 0.05; o[5] = rug; return;
+      }
       let k = 1 + (h - 0.5) * vari * 2;
       const n = fb(x / cal.W, y / cal.H * 1), n2 = fb((x * 4) / cal.W + h, (y * 4) / cal.H);
-      if (z) { k += (n2 - 0.5) * (clair ? 0.12 : 0.22) + Math.max(0, 0.5 - C.d) * 0.18; o[3] = (h1(C.a, C.b, 7) - 0.5) * 0.09 + (n2 - 0.5) * 0.12; o[4] = (h1(C.a, C.b, 9) - 0.5) * 0.09 + (n - 0.5) * 0.1; }
+      if (z) { k += (n2 - 0.5) * nuage + Math.max(0, 0.5 - C.d) * 0.18; o[3] = (h1(C.a, C.b, 7) - 0.5) * 0.09 + (n2 - 0.5) * 0.12; o[4] = (h1(C.a, C.b, 9) - 0.5) * 0.09 + (n - 0.5) * 0.1; }
       else if (s.style === 'gres') k += (n2 - 0.5) * 0.12;
       const ch = clair && k < 1 ? (1 - k) * 0.45 : 0; o[0] = t[0] * (k + ch); o[1] = t[1] * k; o[2] = t[2] * (k - ch * 0.7); o[5] = rug + (z ? n2 * 0.1 : 0);
       const e = C.d - J; if (e < 0.22) { const q = (1 - e / 0.22) * 0.7; o[3] += C.ex * q; o[4] += C.ey * q; }
@@ -188,7 +194,7 @@ export const quandImage = (f) => { surImage = f; };
 const tex = (canvas, s, W, H, couleur) => {
   const t = new THREE.CanvasTexture(canvas); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
   if (couleur) t.colorSpace = THREE.SRGBColorSpace;
-  t.repeat.set(100 / W, 100 / H); t.rotation = ((s.r || 0) * Math.PI) / 180; return t;
+  t.repeat.set(100 / W, 100 / H); t.offset.set(-(s.ox || 0) / W, (s.oz || 0) / H); /* ox, oz : départ du calepinage, en cm */ t.rotation = ((s.r || 0) * Math.PI) / 180; return t;
 };
 
 const cle = (s) => JSON.stringify(Object.entries(s).filter(([k]) => k !== 'nom' && k !== 'id').sort());
